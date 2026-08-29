@@ -1,0 +1,999 @@
+<!-- 
+  SISTEMA:    Landing Page Iron Burger
+  TELA:       Home (Cardápio Digital & Pedidos)
+  DESIGNER:   Web Designer Sênior
+  STACK:      HTML/CSS/JS vanilla
+  TIPOGRAFIA: 'Bebas Neue' (Headers) e 'Plus Jakarta Sans' (Body)
+  PALETA:     #1A1A1A (Fundo), #FDB813 (Amarelo Mostarda), #D72638 (Vermelho), #F5F5F5 (Texto)
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Burger | A Melhor Hamburgueria Artesanal Perto de Você</title>
+    <meta name="description" content="Descubra o verdadeiro sabor grelhado no fogo na Iron Burger. Hambúrguer artesanal, smash burger, pão de fermentação natural e molhos exclusivos em Natal. Peça já!">
+    <meta name="keywords" content="Hamburgueria artesanal perto de mim">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ironburger.com.br/">
+    <meta property="og:title" content="Iron Burger | A Melhor Hamburgueria Artesanal Perto de Você">
+    <meta property="og:description" content="Sabor de verdade, grelhado no fogo. Experimente o melhor hambúrguer artesanal de Natal com entrega rápida.">
+    <meta property="og:image" content="https://www.ironburger.com.br/assets/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.ironburger.com.br/">
+    <meta property="twitter:title" content="Iron Burger | A Melhor Hamburgueria Artesanal Perto de Você">
+    <meta property="twitter:description" content="Sabor de verdade, grelhado no fogo. Experimente o melhor hambúrguer artesanal de Natal com entrega rápida.">
+    <meta property="twitter:image" content="https://www.ironburger.com.br/assets/og-image.jpg">
+
+    <!-- Schema.org JSON-LD (LocalBusiness) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Iron Burger",
+      "image": "https://www.ironburger.com.br/assets/logo.png",
+      "@id": "https://www.ironburger.com.br",
+      "url": "https://www.ironburger.com.br",
+      "telephone": "+558434440000",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua dos Burgers, 123",
+        "addressLocality": "Natal",
+        "addressRegion": "RN",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -5.79448,
+        "longitude": -35.211
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "18:00",
+        "closes": "23:30"
+      },
+      "servesCuisine": ["Hambúrguer", "American", "Fast Food"],
+      "priceRange": "$$"
+    }
+    </script>
+    
+    <!-- Tipografia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Icones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #121212;
+            --surface-color: #1A1A1A;
+            --surface-light: #2A2A2A;
+            --text-color: #F5F5F5;
+            --text-muted: #B0B0B0;
+            --accent-yellow: #FDB813;
+            --accent-yellow-hover: #E5A300;
+            --accent-red: #D72638;
+            
+            --font-display: 'Bebas Neue', cursive;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent-yellow);
+        }
+
+        /* Utilidades */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--accent-yellow);
+            color: #000;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 15px 30px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--accent-yellow-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(253, 184, 19, 0.4);
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--surface-light);
+        }
+
+        .horario-funcionamento {
+            background-color: var(--accent-red);
+            color: #fff;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i { color: var(--accent-red); }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-yellow);
+        }
+
+        /* HERO BANNER */
+        #hero {
+            padding-top: 150px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(18,18,18,0.8), rgba(18,18,18,0.9)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            text-align: center;
+        }
+
+        #hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        #hero p.subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--text-muted);
+        }
+
+        .banner-destaque {
+            background-color: var(--surface-light);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--accent-red);
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .banner-destaque strong { color: var(--accent-red); }
+
+        /* QUALIDADE */
+        #qualidade {
+            background-color: var(--surface-color);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--accent-yellow);
+            margin-bottom: 15px;
+        }
+        
+        .qualidade-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .qualidade-card {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent-red);
+            transition: var(--transition);
+        }
+        
+        .qualidade-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .qualidade-card i {
+            font-size: 2.5rem;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+        }
+        
+        .qualidade-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* CARDÁPIO */
+        .filtros-categorias {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .filtros-categorias li {
+            background: var(--surface-light);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .filtros-categorias li.active, .filtros-categorias li:hover {
+            background: var(--accent-yellow);
+            color: #000;
+        }
+
+        .cardapio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .item-cardapio {
+            background: var(--surface-color);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--surface-light);
+            transition: var(--transition);
+        }
+        
+        .item-cardapio:hover {
+            border-color: var(--accent-yellow);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .item-img {
+            height: 200px;
+            background: var(--surface-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 3rem;
+        }
+
+        .item-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .item-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* PROMOÇÕES & COMBOS */
+        #promocoes {
+            background-color: var(--surface-color);
+        }
+        
+        .combo-card {
+            background: linear-gradient(135deg, var(--surface-light) 0%, var(--bg-color) 100%);
+            border: 1px solid var(--accent-red);
+            position: relative;
+        }
+        
+        .combo-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--accent-red);
+            color: #fff;
+            padding: 5px 15px;
+            font-weight: bold;
+            font-family: var(--font-display);
+            letter-spacing: 1px;
+            border-radius: 20px;
+        }
+
+        /* RESERVAS */
+        .reserva-form {
+            background: var(--surface-light);
+            padding: 40px;
+            border-radius: 8px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg-color);
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-yellow);
+        }
+        
+        .reserva-form .btn-cta {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* LOCALIZAÇÃO E MAPA */
+        #localizacao {
+            background-color: var(--surface-color);
+        }
+        
+        .local-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .mapa-google {
+            background: var(--surface-light);
+            height: 400px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #333;
+            color: var(--text-muted);
+        }
+
+        .infos-local p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .infos-local i {
+            color: var(--accent-yellow);
+            font-size: 1.3rem;
+            margin-top: 4px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0a0a0a;
+            padding: 60px 0 30px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+        
+        .footer-col ul li i {
+            width: 25px;
+            color: var(--text-color);
+        }
+
+        .redes-sociais a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--surface-light);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: #fff;
+            transition: var(--transition);
+        }
+        
+        .redes-sociais a:hover {
+            background: var(--accent-yellow);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .politicas {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 3rem; }
+            .nav-links { display: none; /* Menu sanduíche pode ser implementado depois */ }
+            .local-wrapper { grid-template-columns: 1fr; }
+            .section-header h2 { font-size: 2.2rem; }
+            .horario-funcionamento { font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOPO / HEADER -->
+    <header id="topo">
+        <div class="horario-funcionamento">
+            <p><i class="fa-regular fa-clock"></i> Abertos de Terça a Domingo, das 18h às 23h30 | Venha pro Salão ou Peça no Delivery</p>
+        </div>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-fire-flame-curved"></i> IRON BURGER
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#qualidade">Qualidade</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#localizacao">Onde Estamos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section id="hero">
+        <div class="container">
+            <div class="banner-destaque">
+                <p><i class="fa-solid fa-fire"></i> <strong>BURGER DO MÊS:</strong> Double Cheddar Bacon Supremo com 20% OFF!</p>
+            </div>
+            <h1>Hamburgueria artesanal com sabor de verdade e fogo real</h1>
+            <p class="subtitle">Sabor de verdade, grelhado no fogo. Sem frescura, com muita suculência. Experimente a verdadeira cultura do hambúrguer de rua americano.</p>
+            <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20fazer%20um%20pedido%20(Pelo%20Site)" class="btn-cta"><i class="fa-brands fa-whatsapp"></i> Fazer Pedido no WhatsApp Agora</a>
+        </div>
+    </section>
+
+    <!-- NOSSA HISTÓRIA E QUALIDADE -->
+    <section id="qualidade">
+        <div class="container">
+            <div class="section-header">
+                <h2>Feito no fogo. Feito com paixão.</h2>
+                <p style="max-width: 800px; margin: 0 auto; color: var(--text-muted);">A Iron Burger nasceu da paixão avassaladora pela autêntica cultura do hambúrguer. Não somos fast-food; somos alta gastronomia em formato de rua.</p>
+            </div>
+            
+            <div class="qualidade-grid">
+                <div class="qualidade-card">
+                    <i class="fa-solid fa-cow"></i>
+                    <h3>Blend Exclusivo</h3>
+                    <p>Hambúrgueres forjados diariamente utilizando um blend super secreto de cortes nobres 100% bovinos, grelhados no fogo de verdade.</p>
+                </div>
+                <div class="qualidade-card">
+                    <i class="fa-solid fa-wheat-awn"></i>
+                    <h3>Fermentação Natural</h3>
+                    <p>Pães brioche super amanteigados e australianos assados frescos todos os dias. Leveza que suporta a suculência sem desmanchar.</p>
+                </div>
+                <div class="qualidade-card">
+                    <i class="fa-solid fa-bottle-droplet"></i>
+                    <h3>Molhos da Casa</h3>
+                    <p>Maionese verde secreta com ervas frescas e barbecue artesanal pacientemente defumado com lenha de macieira.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARDÁPIO DIGITAL INTERATIVO -->
+    <section id="cardapio">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nosso Cardápio Irresistível</h2>
+                <p>Escolha o seu favorito. Navegue pelas nossas opções artesanais e monte o seu pedido.</p>
+            </div>
+            
+            <!-- Filtros -->
+            <ul class="filtros-categorias">
+                <li class="active" data-filter="all">Todos</li>
+                <li data-filter="artesanal">Artesanais</li>
+                <li data-filter="smash">Smash Burgers</li>
+                <li data-filter="veggie">Veggie</li>
+                <li data-filter="porcoes">Porções</li>
+                <li data-filter="bebidas">Bebidas</li>
+            </ul>
+
+            <div class="cardapio-grid">
+                <!-- Item 1 -->
+                <div class="item-cardapio" data-category="artesanal">
+                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-content">
+                        <h3>Classic Burger Original</h3>
+                        <p>Pão brioche, blend artesanal de 160g suculento grelhado no fogo, generosa fatia de queijo prato derretido e a nossa maionese secreta da casa.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Classic%20Burger%20Original" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="item-cardapio" data-category="artesanal">
+                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-content">
+                        <h3>Bacon Cheddar Burger</h3>
+                        <p>Pão brioche tostado na manteiga, blend bovino 180g, duplo cheddar derretido, bacon artesanal crocante, cebola roxa grelhada e maionese da casa.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Bacon%20Cheddar%20Burger" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="item-cardapio" data-category="artesanal">
+                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-content">
+                        <h3>Cheddar Bacon Onion</h3>
+                        <p>Pão australiano, blend 180g, triplo cheddar, bacon em cubos, anéis de cebola empanados crocantes por cima e molho barbecue artesanal.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Cheddar%20Bacon%20Onion" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="item-cardapio" data-category="artesanal">
+                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-content">
+                        <h3>Mushroom Swiss Burger</h3>
+                        <p>Pão brioche, blend 180g, queijo suíço derretido, cogumelos paris salteados na manteiga e alho, rúcula fresca e maionese de trufa.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Mushroom%20Swiss%20Burger" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="item-cardapio" data-category="artesanal">
+                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-content">
+                        <h3>Pepper Jack Jalapeño</h3>
+                        <p>Pão brioche com gergelim, blend 180g, queijo pepper jack, jalapeños frescos grelhados, bacon crocante e maionese chipotle.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Pepper%20Jack%20Jalapeño" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="item-cardapio" data-category="smash">
+                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-content">
+                        <h3>Smash Duplo Bacon</h3>
+                        <p>Pão australiano, dois discos finos de smash bovino crocantes, duplo queijo cheddar derretido, bacon crocante artesanal e molho barbecue.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Smash%20Duplo%20Bacon" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="item-cardapio" data-category="smash">
+                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-content">
+                        <h3>Smash Simples Clássico</h3>
+                        <p>Pão de batata macio, disco fino de 100g com bordas ultra crocantes, queijo americano derretido, cebola caramelizada e molho especial da casa.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Smash%20Simples%20Clássico" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="item-cardapio" data-category="smash">
+                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-content">
+                        <h3>Smash Triplo Queijo</h3>
+                        <p>Três discos finos de smash, triplo queijo cheddar, cebola roxa em conserva, picles artesanais e molho smash secreto.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Smash%20Triplo%20Queijo" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 9 -->
+                <div class="item-cardapio" data-category="smash">
+                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-content">
+                        <h3>Smash Bacon Egg</h3>
+                        <p>Dois discos smash, duplo cheddar, bacon artesanal, ovo frito com gema mole e maionese da casa.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Smash%20Bacon%20Egg" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 10 -->
+                <div class="item-cardapio" data-category="veggie">
+                    <div class="item-img"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="item-content">
+                        <h3>Iron Veggie Burger</h3>
+                        <p>Pão brioche, hambúrguer de grão de bico e especiarias, queijo prato, cebola caramelizada e maionese verde. Opção vegetariana surpreendente.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Iron%20Veggie%20Burger" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 11 -->
+                <div class="item-cardapio" data-category="veggie">
+                    <div class="item-img"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="item-content">
+                        <h3>Veggie Smash Grão-de-Bico</h3>
+                        <p>Pão australiano, smash vegetal de grão-de-bico e beterraba, queijo vegano cheddar, alface, tomate, cebola roxa e maionese vegana de ervas.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Veggie%20Smash%20Grão-de-Bico" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 12 -->
+                <div class="item-cardapio" data-category="veggie">
+                    <div class="item-img"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="item-content">
+                        <h3>Portobello Burger</h3>
+                        <p>Pão brioche, cogumelo portobello grelhado na brasa, queijo brie derretido, rúcula, tomate confit e maionese de alho negro. Opção gourmet.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Portobello%20Burger" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 13 -->
+                <div class="item-cardapio" data-category="porcoes">
+                    <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="item-content">
+                        <h3>Batatas Rústicas Iron</h3>
+                        <p>Porção generosa e super crocante de batatas rústicas com casca, temperadas com páprica doce e especiarias da casa. Acompanha maionese verde.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20porção%20de%20Batatas%20Rústicas%20Iron" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 14 -->
+                <div class="item-cardapio" data-category="porcoes">
+                    <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="item-content">
+                        <h3>Onion Rings Crocantes</h3>
+                        <p>Anéis de cebola empanados e fritos na hora, com uma crocância que você pode ouvir. Perfeitos para mergulhar no molho barbecue defumado.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20porção%20de%20Onion%20Rings" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 15 -->
+                <div class="item-cardapio" data-category="porcoes">
+                    <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="item-content">
+                        <h3>Batata Doce Rústica</h3>
+                        <p>Fatias grossas de batata doce assadas com casca, temperadas com alecrim, sal grosso e pimenta caiena. Acompanha maionese de mel e mostarda.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20porção%20de%20Batata%20Doce%20Rústica" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 16 -->
+                <div class="item-cardapio" data-category="porcoes">
+                    <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="item-content">
+                        <h3>Mandioca Frita com Queijo</h3>
+                        <p>Mandioca cozida e frita até dourar, coberta com queijo coalho derretido e finalizada com manteiga de garrafa e cebolinha.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20porção%20de%20Mandioca%20Frita%20com%20Queijo" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 17 -->
+                <div class="item-cardapio" data-category="porcoes">
+                    <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="item-content">
+                        <h3>Nuggets Artesanais de Frango</h3>
+                        <p>Peito de frango marinado 12h, empanado na farinha panko com ervas e frito na hora. Acompanha molho honey mustard caseiro e barbecue.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20porção%20de%20Nuggets%20Artesanais" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 18 -->
+                <div class="item-cardapio" data-category="bebidas">
+                    <div class="item-img"><i class="fa-solid fa-wine-bottle"></i></div>
+                    <div class="item-content">
+                        <h3>Refrigerantes Lata (350ml)</h3>
+                        <p>Coca-Cola Original, Coca-Cola Zero, Guaraná Antarctica, Sprite, Fanta Laranja ou Fanta Uva. Sempre geladíssimos.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Refrigerante%20Lata" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 19 -->
+                <div class="item-cardapio" data-category="bebidas">
+                    <div class="item-img"><i class="fa-solid fa-wine-bottle"></i></div>
+                    <div class="item-content">
+                        <h3>Suco Natural (300ml)</h3>
+                        <p>Laranja, Limão, Maracujá, Manga ou Abacaxi com hortelã. Feitos na hora, sem adição de açúcar.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Suco%20Natural" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 20 -->
+                <div class="item-cardapio" data-category="bebidas">
+                    <div class="item-img"><i class="fa-solid fa-wine-bottle"></i></div>
+                    <div class="item-content">
+                        <h3>Milkshake Artesanal (400ml)</h3>
+                        <p>Sabores: Chocolate Belga, Doce de Leite, Morango com pedaços, Paçoca ou Nutella. Feito com sorvete artesanal e leite integral.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Milkshake%20Artesanal" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 21 -->
+                <div class="item-cardapio" data-category="bebidas">
+                    <div class="item-img"><i class="fa-solid fa-wine-bottle"></i></div>
+                    <div class="item-content">
+                        <h3>Água Mineral c/ Gás (500ml)</h3>
+                        <p>Água mineral natural com gás. Perfeita para limpar o paladar entre uma mordida e outra.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20Água%20Mineral%20com%20Gás" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+
+                <!-- Item 22 -->
+                <div class="item-cardapio" data-category="bebidas">
+                    <div class="item-img"><i class="fa-solid fa-wine-bottle"></i></div>
+                    <div class="item-content">
+                        <h3>Cerveja Artesanal Long Neck</h3>
+                        <p>IPA, Witbier, American Lager ou Red Ale. Cervejas artesanais locais geladas na temperatura ideal. Consulte disponibilidade.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20Cerveja%20Artesanal" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOÇÕES & COMBOS -->
+    <section id="promocoes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Combos e Promoções Especiais</h2>
+                <p>Quer a experiência completa com um preço imbatível? Escolha um dos nossos combos exclusivos.</p>
+            </div>
+            
+            <div class="cardapio-grid">
+                <div class="item-cardapio combo-card">
+                    <div class="combo-badge">MAIS PEDIDO</div>
+                    <div class="item-content">
+                        <h3>Combo Casal Iron</h3>
+                        <p>2 Burgers Clássicos + 1 Porção de Batata Rústica Grande para compartilhar + 2 Refrigerantes lata geladíssimos.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20o%20Combo%20Casal%20Iron" class="btn-cta"><i class="fa-solid fa-ticket"></i> Garantir Combo</a>
+                    </div>
+                </div>
+                <div class="item-cardapio combo-card">
+                    <div class="item-content">
+                        <h3>Combo Smash Lovers</h3>
+                        <p>A explosão do smash. 2 Smash Duplo Bacon + 1 Porção de Onion Rings + 2 Bebidas à escolha.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20o%20Combo%20Smash%20Lovers" class="btn-cta"><i class="fa-solid fa-ticket"></i> Garantir Combo</a>
+                    </div>
+                </div>
+                <div class="item-cardapio combo-card">
+                    <div class="item-content">
+                        <h3>Combo Família Iron</h3>
+                        <p>O festa completa! 4 Burgers (2 Clássicos + 2 Bacon Cheddar) + 2 Porções de Batata Rústica + 1 Porção de Onion Rings + 4 Refrigerantes lata. Ideal para 4 pessoas.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20o%20Combo%20Família%20Iron" class="btn-cta"><i class="fa-solid fa-ticket"></i> Garantir Combo</a>
+                    </div>
+                </div>
+                <div class="item-cardapio combo-card">
+                    <div class="item-content">
+                        <h3>Combo Veggie Power</h3>
+                        <p>Opção 100% vegetariana para dois. 2 Veggie Smash Grão-de-Bico + 1 Porção de Batata Doce Rústica + 2 Sucos Naturais (300ml cada). Sabor sem carne, com muito prazer.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20o%20Combo%20Veggie%20Power" class="btn-cta"><i class="fa-solid fa-ticket"></i> Garantir Combo</a>
+                    </div>
+                </div>
+                <div class="item-cardapio combo-card">
+                    <div class="item-content">
+                        <h3>Combo Noite dos Amigos</h3>
+                        <p>Para a galera toda! 3 Smash (Simples + Duplo Bacon + Triplo Queijo) + 1 Mandioca c/ Queijo + 1 Nuggets Artesanais + 3 Cervejas Artesanais ou Refrigerantes. A melhor pedida pro happy hour.</p>
+                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20o%20Combo%20Noite%20dos%20Amigos" class="btn-cta"><i class="fa-solid fa-ticket"></i> Garantir Combo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVAS -->
+    <section id="reservas">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comemore Seus Melhores Momentos</h2>
+                <p>Reserve seu espaço no nosso salão e garanta uma noite inesquecível em nosso ambiente industrial.</p>
+            </div>
+            
+            <form class="reserva-form" action="mailto:contato@ironburger.com.br" method="POST" enctype="text/plain">
+                <div class="form-group">
+                    <label for="nome">Nome Completo do Responsável</label>
+                    <input type="text" id="nome" name="Nome" class="form-control" required placeholder="Ex: João da Silva">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="data">Data Desejada do Evento</label>
+                        <input type="date" id="data" name="Data" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pessoas">Quantidade de Pessoas</label>
+                        <input type="number" id="pessoas" name="Pessoas" class="form-control" required placeholder="Ex: 15">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Detalhes Adicionais (Opcional)</label>
+                    <textarea id="mensagem" name="Mensagem" class="form-control" rows="3" placeholder="É aniversário?"></textarea>
+                </div>
+                <button type="submit" class="btn-cta"><i class="fa-solid fa-envelope"></i> Solicitar Reserva por E-mail</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section id="localizacao">
+        <div class="container local-wrapper">
+            <div class="infos-local">
+                <h2 style="font-size: 3rem; color: var(--accent-yellow); margin-bottom: 20px;">Onde Estamos</h2>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Nosso ambiente descontraído, com iluminação quente e pegada street, te espera. Confira no mapa nosso raio de entrega.</p>
+                
+                <p><i class="fa-solid fa-location-dot"></i> <div><strong>Endereço Físico:</strong><br>Rua dos Burgers, 123 - Natal, RN</div></p>
+                <p><i class="fa-regular fa-clock"></i> <div><strong>Horário de Funcionamento:</strong><br>Terça a Domingo, das 18h às 23h30<br><span style="color: var(--accent-red); font-size: 0.9rem;">Não aceitamos pedidos fora do horário.</span></div></p>
+            </div>
+            <div class="mapa-google">
+                <p><i class="fa-solid fa-map-location-dot" style="font-size: 3rem; margin-bottom: 10px; display: block; text-align: center;"></i> Iframe do Google Maps com raio de entrega entrará aqui</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="rodape">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Atendimento</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> (84) 3444-0000 (Fixo)</li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/5584966660000">(84) 96666-0000 (Delivery)</a></li>
+                        <li><i class="fa-solid fa-envelope"></i> contato@ironburger.com.br</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Redes Sociais</h3>
+                    <div class="redes-sociais">
+                        <a href="https://instagram.com/ironburger.artesanal" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@ironburger" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://facebook.com/ironburger.artesanal" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="politicas">
+                <p><strong>Compromisso de Qualidade e LGPD:</strong> Seguimos rigorosamente as regras do Código de Defesa do Consumidor. Troca imediata ou estorno PIX em 24h em caso de inconsistência no pedido.</p>
+                <p style="margin-top: 10px;">&copy; 2026 Iron Burger. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica de Filtro Simples -->
+    <script>
+        const filterBtns = document.querySelectorAll('.filtros-categorias li');
+        const menuItems = document.querySelectorAll('.item-cardapio');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove classe active
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Adiciona classe active
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                menuItems.forEach(item => {
+                    if (filterValue === 'all') {
+                        item.style.display = 'flex';
+                    } else if (item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'flex';
+                    } else {
+                        // Ignora combos
+                        if(!item.classList.contains('combo-card')){
+                            item.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+Briefing para Criação de Site — Clínica de Estética & Biomédica
+Dados Iniciais & Serviços
+Qual é o seu nome e o nome da sua empresa para incluirmos no site?
+
+Dra. Camila Vasconcelos — Lumière Clínica de Estética Avançada
+
+Quais produtos ou serviços sua empresa oferece?
+
+Procedimentos faciais e corporais de alta tecnologia: toxina botulínica (Botox), preenchimento labial e facial com ácido hialurônico, bioestimuladores de colágeno (Sculptra/Radiesse), harmonização facial, lavieen (BB Laser), ultrassom microfocado (Ultraformer), limpeza de pele profunda, drenagem linfática e protocolos exclusivos de emagrecimento e remodelação corporal.
+
+Objetivo & Estrutura
+Objetivo do Site
+
+Atrair clientes em busca de tratamentos estéticos de alta performance, gerar autoridade e confiança na marca, expor o portfólio de procedimentos e agilizar o agendamento de avaliações personalizadas via WhatsApp/sistema de agendamento.
+
+Seções do Site
+
+Home, A Clínica, Dra. Camila & Equipe, Procedimentos Faciais, Procedimentos Corporais, Tecnologias & Equipamentos, Antes e Depois (com termos/cuidados), Blog de Beleza/Dicas e Contato/Agendamento.
+
+Conteúdo & Identidade
+Você tem textos prontos ou descrições sobre seus produtos/serviços?
+
+Bioestimuladores de Colágeno: Tratamento injetável que estimula a produção natural de colágeno pelo próprio corpo, devolvendo a firmeza, elasticidade e sustentação da pele sem perder a naturalidade.
+
+Tecnologia de Ponta: Utilizamos plataformas tecnológicas avançadas e aprovadas pela ANVISA para entregar resultados visíveis desde as primeiras sessões com o máximo de conforto.
+
+Avaliação Personalizada: Cada pele é única. Desenvolvemos um plano de tratamento exclusivo focado nas reais necessidades e desejos do cliente.
+
+Descrição sobre a empresa
+
+A Lumière é uma clínica de estética avançada que combina ciência, saúde e arte para realçar a beleza natural de cada cliente. Com ambiente sofisticado e acolhedor, prezamos por tratamentos seguros, não invasivos ou minimamente invasivos, com foco em resultados elegantes e sem exageros.
+
+Você tem um slogan ou frase de impacto que gostaria de usar no site?
+
+"Sua beleza natural realçada com elegância, ciência e sofisticação."
+
+Políticas de Privacidade, trocas ou devoluções
+
+Seguimos as diretrizes da LGPD para proteção dos dados cadastrais dos clientes. Para procedimentos agendados, solicitamos aviso prévio de desmarcação/reagendamento com pelo menos 24h de antecedência.
+
+Quais páginas o site precisa ter?
+
+Página Inicial (Home)
+
+A Clínica (Estrutura & Profissionais)
+
+Procedimentos (Faciais e Corporais)
+
+Tecnologias
+
+Blog & Dicas
+
+Agendar Avaliação / Contato
+
+Design & Funcionalidades
+Inspirações
+
+Buscamos um design elegante, clean, "premium" e sofisticado (tons pastel, nude, rosê gold, branco e detalhes sutis dourados).
+
+Inspiração 1: Clínica JK Estética Avançada (Pela sofisticação das imagens e apresentação dos tratamentos)
+
+Inspiração 2: Adcos (Pela clareza visual e sensação de ciência/cuidados com a pele)
+
+Inspiração 3: Confio no seu olhar apurado de design para criar uma estética moderna e leve.
+
+Há alguma funcionalidade específica que você deseja no site?
+
+Botão flutuante do WhatsApp em destaque com mensagem pré-configurada para agendamento.
+
+Filtro por categoria nos procedimentos (Ex: Rejuvenescimento, Manchas, Gordura Localizada, Flacidez).
+
+Integração com sistema de agendamento online para consultas/avaliações.
+
+Galeria de fotos da clínica e dos equipamentos para transmitir infraestrutura de alto padrão.
+
+Fotos e material visuais que serão usados
+
+Temos ensaio fotográfico corporativo da Dra. Camila, fotos em alta definição dos espaços da clínica, salas de atendimento, recepção e o logotipo vetorial (.AI/.PNG em alta resolução). Enviaremos tudo por e-mail.
+
+Contato & Redes Sociais
+Telefones para contato: (84) 3555-0000
+
+WhatsApp para contato: (84) 95555-0000
+
+E-mail para contato: contato@lumiereestetica.com.br
+
+Links das redes sociais:
+
+Instagram: @lumiere.esteticaavancada
+
+Facebook: /lumiereestetica.br
+
+TikTok: @lumiere.estetica
+
+SEO & Infraestrutura
+Se você fosse procurar sua empresa no Google, quais palavras usaria?
+
+Clínica de estética avançada perto de mim; Harmonização facial em Natal; Aplicação de botox perto de mim; Bioestimulador de colágeno preço; Tratamento para flacidez e gordura localizada.
+
+Você registrou um nome de domínio para seu site?
+
+Sim, o domínio lumiereestetica.com.br já foi registrado. Enviarei as credenciais do Registro.br no privado.
+
+Você tem um servidor de hospedagem?
+
+Sim, possuímos conta ativa na Hostinger. Os dados de login/senha serão repassados via mensagem privada.
+
+Seu site deve seguir algum padrão de identidade visual?
+
+Sim! Nossas cores de marca são Rosê Gold, Nude/Areia, Branco e Tons de Dourado Suave. Queremos um visual luminoso, que passe higiene, luxo, calma e credibilidade profissional.
+
+Informações Adicionais
+Existe alguma outra informação não listada aqui que você gostaria de nos informar?
+
+É crucial incluir o número de registro profissional da responsável técnica no rodapé (CRBM / CRM / COREN), além de um aviso destacando que os resultados podem variar de acordo com o organismo de cada paciente e que a avaliação prévia é indispensável.
