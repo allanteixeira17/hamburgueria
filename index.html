@@ -347,6 +347,18 @@
             justify-content: center;
             color: var(--text-muted);
             font-size: 3rem;
+            overflow: hidden;
+        }
+        
+        .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .item-cardapio:hover .item-img img {
+            transform: scale(1.05);
         }
 
         .item-content {
@@ -537,6 +549,659 @@
             .section-header h2 { font-size: 2.2rem; }
             .horario-funcionamento { font-size: 0.75rem; }
         }
+
+        /* CARRINHO FLUTUANTE */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface-color);
+            border-top: 2px solid var(--accent-yellow);
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .cart-bar.hidden {
+            transform: translateY(100%);
+            opacity: 0;
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        .cart-bar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        .cart-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .cart-bar-left i {
+            color: var(--accent-yellow);
+            font-size: 1.3rem;
+        }
+
+        #cart-count {
+            background: var(--accent-yellow);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .cart-bar-center {
+            flex: 1;
+            text-align: center;
+        }
+
+        #cart-total {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--accent-yellow);
+            letter-spacing: 1px;
+        }
+
+        .btn-cart-action {
+            background: var(--accent-yellow);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-cart-action:hover {
+            background: var(--accent-yellow-hover);
+        }
+
+        /* Modal do Carrinho - Checkout */
+        .cart-modal {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .cart-modal.hidden {
+            display: none;
+        }
+
+        .cart-modal-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .cart-modal-content {
+            position: relative;
+            background: var(--surface-color);
+            border-radius: 16px 16px 0 0;
+            width: 100%;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .cart-modal-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-bottom: 1px solid #222;
+            flex-shrink: 0;
+        }
+
+        .cart-modal-header h3 {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            color: var(--accent-yellow);
+        }
+
+        .btn-back-step {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-back-step:hover {
+            color: var(--accent-yellow);
+        }
+
+        .btn-back-step.hidden {
+            display: none;
+        }
+
+        .btn-close-modal {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-close-modal:hover {
+            color: var(--accent-red);
+        }
+
+        /* Barra de Progresso */
+        .checkout-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            gap: 0;
+            flex-shrink: 0;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.4;
+            transition: var(--transition);
+        }
+
+        .progress-step.active {
+            opacity: 1;
+        }
+
+        .progress-step.completed {
+            opacity: 1;
+        }
+
+        .step-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--surface-light);
+            border: 2px solid #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .progress-step.active .step-circle {
+            background: var(--accent-yellow);
+            border-color: var(--accent-yellow);
+            color: #000;
+        }
+
+        .progress-step.completed .step-circle {
+            background: #28a745;
+            border-color: #28a745;
+            color: #fff;
+        }
+
+        .progress-step span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .progress-step.active span {
+            color: var(--accent-yellow);
+        }
+
+        .progress-line {
+            width: 60px;
+            height: 2px;
+            background: #333;
+            margin: 0 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Etapas do Checkout */
+        .checkout-step {
+            display: none;
+            flex: 1;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .checkout-step.active {
+            display: flex;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+        }
+
+        .address-scroll,
+        .confirmation-scroll {
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--accent-yellow);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #333;
+            background: var(--surface-light);
+            color: var(--text-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .qty-btn:hover {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+        }
+
+        .qty-value {
+            min-width: 24px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .cart-item-remove:hover {
+            color: var(--accent-red);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        .cart-empty i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* Formulário de Endereço */
+        .address-form {
+            padding: 0 0 20px 0;
+        }
+
+        .address-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-field label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .form-field input {
+            background: var(--bg-color);
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 10px 12px;
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-field input:focus {
+            outline: none;
+            border-color: var(--accent-yellow);
+        }
+
+        .form-field input::placeholder {
+            color: #555;
+        }
+
+        .form-field input.error {
+            border-color: var(--accent-red);
+        }
+
+        .form-error {
+            font-size: 0.75rem;
+            color: var(--accent-red);
+            display: none;
+        }
+
+        .form-field input.error + .form-error {
+            display: block;
+        }
+
+        /* Confirmação */
+        .confirmation-section {
+            margin-bottom: 20px;
+        }
+
+        .confirmation-section h4 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--accent-yellow);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .confirmation-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #222;
+            font-size: 0.9rem;
+        }
+
+        .confirmation-item:last-child {
+            border-bottom: none;
+        }
+
+        .confirmation-item-name {
+            color: var(--text-color);
+        }
+
+        .confirmation-item-qty {
+            color: var(--text-muted);
+            margin-left: 8px;
+        }
+
+        .confirmation-item-price {
+            color: var(--accent-yellow);
+            font-weight: 600;
+        }
+
+        .confirmation-data-row {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid #222;
+            font-size: 0.9rem;
+        }
+
+        .confirmation-data-row:last-child {
+            border-bottom: none;
+        }
+
+        .confirmation-data-label {
+            color: var(--text-muted);
+            min-width: 100px;
+        }
+
+        .confirmation-data-value {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        /* Footer do Modal */
+        .cart-modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #222;
+            background: var(--surface-light);
+            flex-shrink: 0;
+        }
+
+        .footer-step {
+            display: none;
+        }
+
+        .footer-step.active {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cart-summary-mini {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-right: 10px;
+        }
+
+        .cart-summary-mini span:last-child {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--accent-yellow);
+        }
+
+        .btn-checkout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-next {
+            background: var(--accent-yellow);
+            color: #000;
+            flex: 1;
+        }
+
+        .btn-next:hover {
+            background: var(--accent-yellow-hover);
+        }
+
+        .btn-back {
+            background: var(--surface-color);
+            color: var(--text-muted);
+            border: 1px solid #333;
+        }
+
+        .btn-back:hover {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            flex: 1;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1da851;
+        }
+
+        .cart-summary {
+            margin-top: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 1rem;
+        }
+
+        .summary-row.total {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--accent-yellow);
+            border-top: 1px solid #222;
+            margin-top: 8px;
+            padding-top: 12px;
+        }
+
+        /* Item Footer no cardápio */
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #222;
+        }
+
+        .item-price {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--accent-yellow);
+        }
+
+        .btn-add-cart {
+            background: var(--accent-yellow);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--accent-yellow-hover);
+        }
+
+        .btn-add-cart.added {
+            background: #28a745;
+        }
+
+        @media (max-width: 768px) {
+            .cart-bar-content {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .cart-bar-center {
+                order: 3;
+                width: 100%;
+                text-align: center;
+            }
+            .btn-cart-action {
+                width: 100%;
+                justify-content: center;
+            }
+            .cart-modal-content {
+                max-height: 95vh;
+            }
+            .address-form-grid {
+                grid-template-columns: 1fr;
+            }
+            .progress-line {
+                width: 30px;
+            }
+            .progress-step span {
+                font-size: 0.65rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -567,7 +1232,7 @@
             </div>
             <h1>Hamburgueria artesanal com sabor de verdade e fogo real</h1>
             <p class="subtitle">Sabor de verdade, grelhado no fogo. Sem frescura, com muita suculência. Experimente a verdadeira cultura do hambúrguer de rua americano.</p>
-            <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20fazer%20um%20pedido%20(Pelo%20Site)" class="btn-cta"><i class="fa-brands fa-whatsapp"></i> Fazer Pedido no WhatsApp Agora</a>
+            <a href="https://wa.me/5584994541063?text=Olá,%20gostaria%20de%20fazer%20um%20pedido%20(Pelo%20Site)" class="btn-cta"><i class="fa-brands fa-whatsapp"></i> Fazer Pedido no WhatsApp Agora</a>
         </div>
     </section>
 
@@ -620,181 +1285,235 @@
             <div class="cardapio-grid">
                 <!-- Item 1 -->
                 <div class="item-cardapio" data-category="artesanal">
-                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Classic_artisanal_burger_served_202608292021.jpeg" alt="Classic Burger Original" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Classic Burger Original</h3>
                         <p>Pão brioche, blend artesanal de 160g suculento grelhado no fogo, generosa fatia de queijo prato derretido e a nossa maionese secreta da casa.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Classic%20Burger%20Original" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 32,90</span>
+                            <button class="btn-add-cart" data-name="Classic Burger Original" data-price="32.90" data-img="specs/imagens/Classic_artisanal_burger_served_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
                 
                 <!-- Item 2 -->
                 <div class="item-cardapio" data-category="artesanal">
-                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Burger_with_cheddar_and_bacon_202608292021.jpeg" alt="Bacon Cheddar Burger" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Bacon Cheddar Burger</h3>
                         <p>Pão brioche tostado na manteiga, blend bovino 180g, duplo cheddar derretido, bacon artesanal crocante, cebola roxa grelhada e maionese da casa.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Bacon%20Cheddar%20Burger" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 38,90</span>
+                            <button class="btn-add-cart" data-name="Bacon Cheddar Burger" data-price="38.90" data-img="specs/imagens/Burger_with_cheddar_and_bacon_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 3 -->
                 <div class="item-cardapio" data-category="artesanal">
-                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Burger_with_cheddar_and_bacon_202608292021 (1).jpeg" alt="Cheddar Bacon Onion" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Cheddar Bacon Onion</h3>
                         <p>Pão australiano, blend 180g, triplo cheddar, bacon em cubos, anéis de cebola empanados crocantes por cima e molho barbecue artesanal.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Cheddar%20Bacon%20Onion" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 42,90</span>
+                            <button class="btn-add-cart" data-name="Cheddar Bacon Onion" data-price="42.90" data-img="specs/imagens/Burger_with_cheddar_and_bacon_202608292021 (1).jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 4 -->
                 <div class="item-cardapio" data-category="artesanal">
-                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Gourmet_mushroom_burger_with_ing…_202608292022.jpeg" alt="Mushroom Swiss Burger" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Mushroom Swiss Burger</h3>
                         <p>Pão brioche, blend 180g, queijo suíço derretido, cogumelos paris salteados na manteiga e alho, rúcula fresca e maionese de trufa.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Mushroom%20Swiss%20Burger" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 44,90</span>
+                            <button class="btn-add-cart" data-name="Mushroom Swiss Burger" data-price="44.90" data-img="specs/imagens/Gourmet_mushroom_burger_with_ing…_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 5 -->
                 <div class="item-cardapio" data-category="artesanal">
-                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Bacon_cheeseburger_with_jalapeño…_202608292021.jpeg" alt="Pepper Jack Jalapeño" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Pepper Jack Jalapeño</h3>
                         <p>Pão brioche com gergelim, blend 180g, queijo pepper jack, jalapeños frescos grelhados, bacon crocante e maionese chipotle.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Pepper%20Jack%20Jalapeño" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 39,90</span>
+                            <button class="btn-add-cart" data-name="Pepper Jack Jalapeño" data-price="39.90" data-img="specs/imagens/Bacon_cheeseburger_with_jalapeño…_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 6 -->
                 <div class="item-cardapio" data-category="smash">
-                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Smash_burger_with_cheese_bacon_202608292021.jpeg" alt="Smash Duplo Bacon" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Smash Duplo Bacon</h3>
                         <p>Pão australiano, dois discos finos de smash bovino crocantes, duplo queijo cheddar derretido, bacon crocante artesanal e molho barbecue.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Smash%20Duplo%20Bacon" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 36,90</span>
+                            <button class="btn-add-cart" data-name="Smash Duplo Bacon" data-price="36.90" data-img="specs/imagens/Smash_burger_with_cheese_bacon_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 7 -->
                 <div class="item-cardapio" data-category="smash">
-                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Smash_burger_with_melted_cheese_202608292021.jpeg" alt="Smash Simples Clássico" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Smash Simples Clássico</h3>
                         <p>Pão de batata macio, disco fino de 100g com bordas ultra crocantes, queijo americano derretido, cebola caramelizada e molho especial da casa.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Smash%20Simples%20Clássico" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 24,90</span>
+                            <button class="btn-add-cart" data-name="Smash Simples Clássico" data-price="24.90" data-img="specs/imagens/Smash_burger_with_melted_cheese_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 8 -->
                 <div class="item-cardapio" data-category="smash">
-                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Smash_burger_with_cheese_and_202608292021.jpeg" alt="Smash Triplo Queijo" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Smash Triplo Queijo</h3>
                         <p>Três discos finos de smash, triplo queijo cheddar, cebola roxa em conserva, picles artesanais e molho smash secreto.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Smash%20Triplo%20Queijo" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 42,90</span>
+                            <button class="btn-add-cart" data-name="Smash Triplo Queijo" data-price="42.90" data-img="specs/imagens/Smash_burger_with_cheese_and_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 9 -->
                 <div class="item-cardapio" data-category="smash">
-                    <div class="item-img"><i class="fa-solid fa-burger"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Smash_burger_with_egg_and_202608292021.jpeg" alt="Smash Bacon Egg" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Smash Bacon Egg</h3>
                         <p>Dois discos smash, duplo cheddar, bacon artesanal, ovo frito com gema mole e maionese da casa.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Smash%20Bacon%20Egg" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 38,90</span>
+                            <button class="btn-add-cart" data-name="Smash Bacon Egg" data-price="38.90" data-img="specs/imagens/Smash_burger_with_egg_and_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 10 -->
                 <div class="item-cardapio" data-category="veggie">
-                    <div class="item-img"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Vegetarian_burger_with_melted_ch…_202608292021.jpeg" alt="Iron Veggie Burger" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Iron Veggie Burger</h3>
                         <p>Pão brioche, hambúrguer de grão de bico e especiarias, queijo prato, cebola caramelizada e maionese verde. Opção vegetariana surpreendente.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Iron%20Veggie%20Burger" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 34,90</span>
+                            <button class="btn-add-cart" data-name="Iron Veggie Burger" data-price="34.90" data-img="specs/imagens/Vegetarian_burger_with_melted_ch…_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 11 -->
                 <div class="item-cardapio" data-category="veggie">
-                    <div class="item-img"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Vegan_burger_with_plant_patty_202608292022.jpeg" alt="Veggie Smash Grão-de-Bico" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Veggie Smash Grão-de-Bico</h3>
                         <p>Pão australiano, smash vegetal de grão-de-bico e beterraba, queijo vegano cheddar, alface, tomate, cebola roxa e maionese vegana de ervas.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Veggie%20Smash%20Grão-de-Bico" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 36,90</span>
+                            <button class="btn-add-cart" data-name="Veggie Smash Grão-de-Bico" data-price="36.90" data-img="specs/imagens/Vegan_burger_with_plant_patty_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 12 -->
                 <div class="item-cardapio" data-category="veggie">
-                    <div class="item-img"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Gourmet_mushroom_burger_with_ing…_202608292022.jpeg" alt="Portobello Burger" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Portobello Burger</h3>
                         <p>Pão brioche, cogumelo portobello grelhado na brasa, queijo brie derretido, rúcula, tomate confit e maionese de alho negro. Opção gourmet.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Portobello%20Burger" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 46,90</span>
+                            <button class="btn-add-cart" data-name="Portobello Burger" data-price="46.90" data-img="specs/imagens/Gourmet_mushroom_burger_with_ing…_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 13 -->
                 <div class="item-cardapio" data-category="porcoes">
-                    <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Batatas_fritas_com_molho_verde_202608292022.jpeg" alt="Batatas Rústicas Iron" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Batatas Rústicas Iron</h3>
                         <p>Porção generosa e super crocante de batatas rústicas com casca, temperadas com páprica doce e especiarias da casa. Acompanha maionese verde.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20porção%20de%20Batatas%20Rústicas%20Iron" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 18,90</span>
+                            <button class="btn-add-cart" data-name="Batatas Rústicas Iron" data-price="18.90" data-img="specs/imagens/Batatas_fritas_com_molho_verde_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 14 -->
                 <div class="item-cardapio" data-category="porcoes">
-                    <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Onion_rings_with_barbecue_sauce_202608292022.jpeg" alt="Onion Rings Crocantes" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Onion Rings Crocantes</h3>
                         <p>Anéis de cebola empanados e fritos na hora, com uma crocância que você pode ouvir. Perfeitos para mergulhar no molho barbecue defumado.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20porção%20de%20Onion%20Rings" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 16,90</span>
+                            <button class="btn-add-cart" data-name="Onion Rings Crocantes" data-price="16.90" data-img="specs/imagens/Onion_rings_with_barbecue_sauce_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 15 -->
                 <div class="item-cardapio" data-category="porcoes">
-                    <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Roasted_sweet_potato_slices_202608292022.jpeg" alt="Batata Doce Rústica" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Batata Doce Rústica</h3>
                         <p>Fatias grossas de batata doce assadas com casca, temperadas com alecrim, sal grosso e pimenta caiena. Acompanha maionese de mel e mostarda.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20porção%20de%20Batata%20Doce%20Rústica" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 20,90</span>
+                            <button class="btn-add-cart" data-name="Batata Doce Rústica" data-price="20.90" data-img="specs/imagens/Roasted_sweet_potato_slices_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 16 -->
                 <div class="item-cardapio" data-category="porcoes">
-                    <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Fried_cassava_with_melted_cheese_202608292022.jpeg" alt="Mandioca Frita com Queijo" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Mandioca Frita com Queijo</h3>
                         <p>Mandioca cozida e frita até dourar, coberta com queijo coalho derretido e finalizada com manteiga de garrafa e cebolinha.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20porção%20de%20Mandioca%20Frita%20com%20Queijo" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 22,90</span>
+                            <button class="btn-add-cart" data-name="Mandioca Frita com Queijo" data-price="22.90" data-img="specs/imagens/Fried_cassava_with_melted_cheese_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 17 -->
                 <div class="item-cardapio" data-category="porcoes">
-                    <div class="item-img"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Fried_chicken_nuggets_with_sauces_202608292022.jpeg" alt="Nuggets Artesanais" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Nuggets Artesanais de Frango</h3>
                         <p>Peito de frango marinado 12h, empanado na farinha panko com ervas e frito na hora. Acompanha molho honey mustard caseiro e barbecue.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20porção%20de%20Nuggets%20Artesanais" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 24,90</span>
+                            <button class="btn-add-cart" data-name="Nuggets Artesanais de Frango" data-price="24.90" data-img="specs/imagens/Fried_chicken_nuggets_with_sauces_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Item 18 -->
                 <div class="item-cardapio" data-category="bebidas">
-                    <div class="item-img"><i class="fa-solid fa-wine-bottle"></i></div>
+                    <div class="item-img"><img src="specs/imagens/Soda_cans_on_ice_202608292022.jpeg" alt="Refrigerantes" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Refrigerantes Lata (350ml)</h3>
                         <p>Coca-Cola Original, Coca-Cola Zero, Guaraná Antarctica, Sprite, Fanta Laranja ou Fanta Uva. Sempre geladíssimos.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Refrigerante%20Lata" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 6,90</span>
+                            <button class="btn-add-cart" data-name="Refrigerante Lata" data-price="6.90" data-img="specs/imagens/Soda_cans_on_ice_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
@@ -804,7 +1523,10 @@
                     <div class="item-content">
                         <h3>Suco Natural (300ml)</h3>
                         <p>Laranja, Limão, Maracujá, Manga ou Abacaxi com hortelã. Feitos na hora, sem adição de açúcar.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Suco%20Natural" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 9,90</span>
+                            <button class="btn-add-cart" data-name="Suco Natural" data-price="9.90" data-img="specs/imagens/Soda_cans_on_ice_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
@@ -814,7 +1536,10 @@
                     <div class="item-content">
                         <h3>Milkshake Artesanal (400ml)</h3>
                         <p>Sabores: Chocolate Belga, Doce de Leite, Morango com pedaços, Paçoca ou Nutella. Feito com sorvete artesanal e leite integral.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20um%20Milkshake%20Artesanal" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 18,90</span>
+                            <button class="btn-add-cart" data-name="Milkshake Artesanal" data-price="18.90" data-img="specs/imagens/Soda_cans_on_ice_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
@@ -824,7 +1549,10 @@
                     <div class="item-content">
                         <h3>Água Mineral c/ Gás (500ml)</h3>
                         <p>Água mineral natural com gás. Perfeita para limpar o paladar entre uma mordida e outra.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20Água%20Mineral%20com%20Gás" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 5,90</span>
+                            <button class="btn-add-cart" data-name="Água Mineral com Gás" data-price="5.90" data-img="specs/imagens/Soda_cans_on_ice_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
 
@@ -834,7 +1562,10 @@
                     <div class="item-content">
                         <h3>Cerveja Artesanal Long Neck</h3>
                         <p>IPA, Witbier, American Lager ou Red Ale. Cervejas artesanais locais geladas na temperatura ideal. Consulte disponibilidade.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20uma%20Cerveja%20Artesanal" class="btn-cta"><i class="fa-solid fa-bag-shopping"></i> Adicionar</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 14,90</span>
+                            <button class="btn-add-cart" data-name="Cerveja Artesanal" data-price="14.90" data-img="specs/imagens/Soda_cans_on_ice_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -852,38 +1583,58 @@
             <div class="cardapio-grid">
                 <div class="item-cardapio combo-card">
                     <div class="combo-badge">MAIS PEDIDO</div>
+                    <div class="item-img"><img src="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg" alt="Combo Supremo" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Combo Casal Iron</h3>
                         <p>2 Burgers Clássicos + 1 Porção de Batata Rústica Grande para compartilhar + 2 Refrigerantes lata geladíssimos.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20o%20Combo%20Casal%20Iron" class="btn-cta"><i class="fa-solid fa-ticket"></i> Garantir Combo</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 89,90</span>
+                            <button class="btn-add-cart" data-name="Combo Casal Iron" data-price="89.90" data-img="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
                 <div class="item-cardapio combo-card">
+                    <div class="item-img"><img src="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg" alt="Combo Smash Lovers" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Combo Smash Lovers</h3>
                         <p>A explosão do smash. 2 Smash Duplo Bacon + 1 Porção de Onion Rings + 2 Bebidas à escolha.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20o%20Combo%20Smash%20Lovers" class="btn-cta"><i class="fa-solid fa-ticket"></i> Garantir Combo</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 109,90</span>
+                            <button class="btn-add-cart" data-name="Combo Smash Lovers" data-price="109.90" data-img="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
                 <div class="item-cardapio combo-card">
+                    <div class="item-img"><img src="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg" alt="Combo Família Iron" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Combo Família Iron</h3>
                         <p>O festa completa! 4 Burgers (2 Clássicos + 2 Bacon Cheddar) + 2 Porções de Batata Rústica + 1 Porção de Onion Rings + 4 Refrigerantes lata. Ideal para 4 pessoas.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20o%20Combo%20Família%20Iron" class="btn-cta"><i class="fa-solid fa-ticket"></i> Garantir Combo</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 189,90</span>
+                            <button class="btn-add-cart" data-name="Combo Família Iron" data-price="189.90" data-img="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
                 <div class="item-cardapio combo-card">
+                    <div class="item-img"><img src="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg" alt="Combo Veggie Power" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Combo Veggie Power</h3>
                         <p>Opção 100% vegetariana para dois. 2 Veggie Smash Grão-de-Bico + 1 Porção de Batata Doce Rústica + 2 Sucos Naturais (300ml cada). Sabor sem carne, com muito prazer.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20o%20Combo%20Veggie%20Power" class="btn-cta"><i class="fa-solid fa-ticket"></i> Garantir Combo</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 99,90</span>
+                            <button class="btn-add-cart" data-name="Combo Veggie Power" data-price="99.90" data-img="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
                 <div class="item-cardapio combo-card">
+                    <div class="item-img"><img src="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg" alt="Combo Noite dos Amigos" loading="lazy"></div>
                     <div class="item-content">
                         <h3>Combo Noite dos Amigos</h3>
                         <p>Para a galera toda! 3 Smash (Simples + Duplo Bacon + Triplo Queijo) + 1 Mandioca c/ Queijo + 1 Nuggets Artesanais + 3 Cervejas Artesanais ou Refrigerantes. A melhor pedida pro happy hour.</p>
-                        <a href="https://wa.me/5584966660000?text=Olá,%20gostaria%20de%20pedir%20o%20Combo%20Noite%20dos%20Amigos" class="btn-cta"><i class="fa-solid fa-ticket"></i> Garantir Combo</a>
+                        <div class="item-footer">
+                            <span class="item-price">R$ 159,90</span>
+                            <button class="btn-add-cart" data-name="Combo Noite dos Amigos" data-price="159.90" data-img="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -938,6 +1689,166 @@
         </div>
     </section>
 
+    <!-- CARRINHO FLUTUANTE -->
+    <div id="cart-bar" class="cart-bar hidden">
+        <div class="cart-bar-content">
+            <div class="cart-bar-left">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cart-count">0</span> itens
+            </div>
+            <div class="cart-bar-center">
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button id="btn-open-cart" class="btn-cart-action" aria-label="Ver carrinho">
+                <i class="fa-solid fa-chevron-up"></i> Ver Carrinho
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal do Carrinho - Checkout 3 Etapas -->
+    <div id="cart-modal" class="cart-modal hidden">
+        <div class="cart-modal-overlay"></div>
+        <div class="cart-modal-content">
+            <!-- Header Comum -->
+            <div class="cart-modal-header">
+                <button id="btn-back-step" class="btn-back-step hidden" aria-label="Voltar"><i class="fa-solid fa-arrow-left"></i></button>
+                <h3 id="step-title"><i class="fa-solid fa-bag-shopping"></i> Seu Carrinho</h3>
+                <button id="btn-close-cart" class="btn-close-modal" aria-label="Fechar carrinho"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Barra de Progresso -->
+            <div class="checkout-progress">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <span>Carrinho</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <span>Dados</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <span>Confirmar</span>
+                </div>
+            </div>
+
+            <!-- ETAPA 1: Itens do Carrinho -->
+            <div id="step-1" class="checkout-step active">
+                <div id="cart-items" class="cart-items"></div>
+            </div>
+
+            <!-- ETAPA 2: Dados de Entrega -->
+            <div id="step-2" class="checkout-step">
+                <div class="cart-items address-scroll">
+                    <div class="address-form" id="address-form">
+                        <div class="address-form-grid">
+                            <div class="form-field">
+                                <label for="client-name">Nome Completo</label>
+                                <input type="text" id="client-name" placeholder="Ex: João da Silva" required>
+                                <span class="form-error">Informe seu nome</span>
+                            </div>
+                            <div class="form-field">
+                                <label for="client-phone">WhatsApp</label>
+                                <input type="tel" id="client-phone" placeholder="(84) 99999-0000" required>
+                                <span class="form-error">Informe seu WhatsApp</span>
+                            </div>
+                            <div class="form-field">
+                                <label for="client-cep">CEP</label>
+                                <input type="text" id="client-cep" placeholder="59000-000" required maxlength="9">
+                                <span class="form-error">Informe o CEP</span>
+                            </div>
+                            <div class="form-field">
+                                <label for="client-number">Número</label>
+                                <input type="text" id="client-number" placeholder="Ex: 123" required>
+                                <span class="form-error">Informe o número</span>
+                            </div>
+                            <div class="form-field full-width">
+                                <label for="client-address">Endereço (Rua/Avenida)</label>
+                                <input type="text" id="client-address" placeholder="Ex: Rua das Flores, 123" required>
+                                <span class="form-error">Informe o endereço</span>
+                            </div>
+                            <div class="form-field full-width">
+                                <label for="client-complement">Complemento (Opcional)</label>
+                                <input type="text" id="client-complement" placeholder="Ex: Apt 101, Bloco B">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 3: Confirmação do Pedido -->
+            <div id="step-3" class="checkout-step">
+                <div class="cart-items confirmation-scroll">
+                    <!-- Resumo do Pedido -->
+                    <div class="confirmation-section">
+                        <h4><i class="fa-solid fa-receipt"></i> Resumo do Pedido</h4>
+                        <div id="confirmation-items" class="confirmation-items"></div>
+                    </div>
+
+                    <!-- Dados do Cliente -->
+                    <div class="confirmation-section">
+                        <h4><i class="fa-solid fa-user"></i> Seus Dados</h4>
+                        <div id="confirmation-data" class="confirmation-data"></div>
+                    </div>
+
+                    <!-- Total -->
+                    <div class="confirmation-section">
+                        <div class="cart-summary">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="cart-subtotal-final">R$ 0,00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Taxa de Entrega</span>
+                                <span id="cart-delivery-final">R$ 5,00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="cart-final-total">R$ 0,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Fixo - Botões -->
+            <div class="cart-modal-footer">
+                <!-- Etapa 1: Ir para Dados -->
+                <div id="footer-step-1" class="footer-step active">
+                    <div class="cart-summary-mini">
+                        <span>Total:</span>
+                        <span id="cart-total-mini">R$ 0,00</span>
+                    </div>
+                    <button id="btn-go-step2" class="btn-checkout btn-next">
+                        <i class="fa-solid fa-arrow-right"></i> Continuar
+                    </button>
+                </div>
+
+                <!-- Etapa 2: Voltar ou Confirmar -->
+                <div id="footer-step-2" class="footer-step">
+                    <button id="btn-go-step1" class="btn-checkout btn-back">
+                        <i class="fa-solid fa-arrow-left"></i> Voltar
+                    </button>
+                    <button id="btn-go-step3" class="btn-checkout btn-next">
+                        <i class="fa-solid fa-check"></i> Revisar Pedido
+                    </button>
+                </div>
+
+                <!-- Etapa 3: Voltar ou Pedir -->
+                <div id="footer-step-3" class="footer-step">
+                    <button id="btn-go-step2b" class="btn-checkout btn-back">
+                        <i class="fa-solid fa-arrow-left"></i> Voltar
+                    </button>
+                    <a id="btn-checkout-whatsapp" href="#" class="btn-checkout btn-whatsapp" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> Pedir Agora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- FOOTER -->
     <footer id="rodape">
         <div class="container">
@@ -946,7 +1857,7 @@
                     <h3>Atendimento</h3>
                     <ul>
                         <li><i class="fa-solid fa-phone"></i> (84) 3444-0000 (Fixo)</li>
-                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/5584966660000">(84) 96666-0000 (Delivery)</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/5584994541063">(84) 99454-1063 (Delivery)</a></li>
                         <li><i class="fa-solid fa-envelope"></i> contato@ironburger.com.br</li>
                     </ul>
                 </div>
@@ -973,9 +1884,7 @@
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                // Remove classe active
                 filterBtns.forEach(b => b.classList.remove('active'));
-                // Adiciona classe active
                 btn.classList.add('active');
 
                 const filterValue = btn.getAttribute('data-filter');
@@ -986,7 +1895,6 @@
                     } else if (item.getAttribute('data-category') === filterValue) {
                         item.style.display = 'flex';
                     } else {
-                        // Ignora combos
                         if(!item.classList.contains('combo-card')){
                             item.style.display = 'none';
                         }
@@ -994,6 +1902,416 @@
                 });
             });
         });
+    </script>
+
+    <!-- Lógica do Carrinho -->
+    <script>
+        // Estado do carrinho
+        let cart = JSON.parse(localStorage.getItem('ironburger_cart')) || [];
+        let currentStep = 1;
+        const DELIVERY_FEE = 5.00;
+        const WHATSAPP_NUMBER = '5584994541063';
+
+        // Elementos DOM - Carrinho
+        const cartBar = document.getElementById('cart-bar');
+        const cartCount = document.getElementById('cart-count');
+        const cartTotal = document.getElementById('cart-total');
+        const cartModal = document.getElementById('cart-modal');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartFinalTotal = document.getElementById('cart-final-total');
+        const btnOpenCart = document.getElementById('btn-open-cart');
+        const btnCloseCart = document.getElementById('btn-close-cart');
+        const cartOverlay = document.querySelector('.cart-modal-overlay');
+        const btnCheckoutWhatsApp = document.getElementById('btn-checkout-whatsapp');
+
+        // Elementos DOM - Etapas
+        const stepTitle = document.getElementById('step-title');
+        const btnBackStep = document.getElementById('btn-back-step');
+        const steps = document.querySelectorAll('.checkout-step');
+        const progressSteps = document.querySelectorAll('.progress-step');
+        const footerSteps = document.querySelectorAll('.footer-step');
+
+        // Elementos DOM - Botões de etapa
+        const btnGoStep2 = document.getElementById('btn-go-step2');
+        const btnGoStep1 = document.getElementById('btn-go-step1');
+        const btnGoStep3 = document.getElementById('btn-go-step3');
+        const btnGoStep2b = document.getElementById('btn-go-step2b');
+
+        // Elementos DOM - Formulário
+        const fieldName = document.getElementById('client-name');
+        const fieldPhone = document.getElementById('client-phone');
+        const fieldCep = document.getElementById('client-cep');
+        const fieldNumber = document.getElementById('client-number');
+        const fieldAddress = document.getElementById('client-address');
+        const fieldComplement = document.getElementById('client-complement');
+
+        // Controle de scroll
+        let scrollPosition = 0;
+
+        // Formata moeda
+        function formatCurrency(value) {
+            return 'R$ ' + value.toFixed(2).replace('.', ',');
+        }
+
+        // Muda para uma etapa específica
+        function goToStep(step) {
+            currentStep = step;
+
+            // Atualiza etapas visíveis
+            steps.forEach((s, i) => {
+                s.classList.toggle('active', i + 1 === step);
+            });
+
+            // Atualiza barra de progresso
+            progressSteps.forEach((ps, i) => {
+                const stepNum = i + 1;
+                ps.classList.remove('active', 'completed');
+                if (stepNum === step) {
+                    ps.classList.add('active');
+                } else if (stepNum < step) {
+                    ps.classList.add('completed');
+                    ps.querySelector('.step-circle').innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else {
+                    ps.querySelector('.step-circle').textContent = stepNum;
+                }
+            });
+
+            // Atualiza footer
+            footerSteps.forEach((fs, i) => {
+                fs.classList.toggle('active', i + 1 === step);
+            });
+
+            // Atualiza título e botão voltar
+            const titles = {
+                1: '<i class="fa-solid fa-bag-shopping"></i> Seu Carrinho',
+                2: '<i class="fa-solid fa-location-dot"></i> Dados de Entrega',
+                3: '<i class="fa-solid fa-check-circle"></i> Confirmar Pedido'
+            };
+            stepTitle.innerHTML = titles[step];
+            btnBackStep.classList.toggle('hidden', step === 1);
+
+            // Se for etapa 3, renderiza confirmação
+            if (step === 3) {
+                renderConfirmation();
+            }
+        }
+
+        // Valida formulário
+        function validateForm() {
+            let isValid = true;
+            const fields = [
+                { el: fieldName, check: v => v.trim().length >= 3 },
+                { el: fieldPhone, check: v => v.replace(/\D/g, '').length >= 10 },
+                { el: fieldCep, check: v => v.replace(/\D/g, '').length === 8 },
+                { el: fieldNumber, check: v => v.trim().length > 0 },
+                { el: fieldAddress, check: v => v.trim().length >= 5 }
+            ];
+
+            fields.forEach(field => {
+                field.el.classList.remove('error');
+                if (!field.check(field.el.value)) {
+                    field.el.classList.add('error');
+                    isValid = false;
+                }
+            });
+
+            return isValid;
+        }
+
+        // Limpa erros ao digitar
+        [fieldName, fieldPhone, fieldCep, fieldNumber, fieldAddress].forEach(field => {
+            field.addEventListener('input', () => {
+                field.classList.remove('error');
+            });
+        });
+
+        // Renderiza confirmação
+        function renderConfirmation() {
+            // Itens do pedido
+            const confirmationItems = document.getElementById('confirmation-items');
+            confirmationItems.innerHTML = cart.map(item => `
+                <div class="confirmation-item">
+                    <span>
+                        <span class="confirmation-item-name">${item.name}</span>
+                        <span class="confirmation-item-qty">x${item.qty}</span>
+                    </span>
+                    <span class="confirmation-item-price">${formatCurrency(item.price * item.qty)}</span>
+                </div>
+            `).join('');
+
+            // Dados do cliente
+            const confirmationData = document.getElementById('confirmation-data');
+            const complement = fieldComplement.value.trim();
+            confirmationData.innerHTML = `
+                <div class="confirmation-data-row">
+                    <span class="confirmation-data-label">Nome</span>
+                    <span class="confirmation-data-value">${fieldName.value.trim()}</span>
+                </div>
+                <div class="confirmation-data-row">
+                    <span class="confirmation-data-label">WhatsApp</span>
+                    <span class="confirmation-data-value">${fieldPhone.value.trim()}</span>
+                </div>
+                <div class="confirmation-data-row">
+                    <span class="confirmation-data-label">Endereço</span>
+                    <span class="confirmation-data-value">${fieldAddress.value.trim()}, ${fieldNumber.value.trim()}${complement ? ' - ' + complement : ''}</span>
+                </div>
+                <div class="confirmation-data-row">
+                    <span class="confirmation-data-label">CEP</span>
+                    <span class="confirmation-data-value">${fieldCep.value.trim()}</span>
+                </div>
+            `;
+
+            // Totais
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const total = subtotal + DELIVERY_FEE;
+            document.getElementById('cart-subtotal-final').textContent = formatCurrency(subtotal);
+            document.getElementById('cart-delivery-final').textContent = formatCurrency(DELIVERY_FEE);
+            cartFinalTotal.textContent = formatCurrency(total);
+        }
+
+        // Atualiza UI do carrinho
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const total = subtotal + DELIVERY_FEE;
+
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = formatCurrency(total);
+            cartFinalTotal.textContent = formatCurrency(total);
+
+            // Mini total no footer etapa 1
+            const cartTotalMini = document.getElementById('cart-total-mini');
+            if (cartTotalMini) cartTotalMini.textContent = formatCurrency(total);
+
+            // Mostra/esconde barra
+            if (totalItems > 0) {
+                cartBar.classList.remove('hidden');
+            } else {
+                cartBar.classList.add('hidden');
+                closeModal();
+            }
+
+            // Renderiza itens
+            renderCartItems();
+        }
+
+        // Renderiza itens no modal
+        function renderCartItems() {
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <p>Seu carrinho está vazio</p>
+                        <small>Adicione itens do cardápio</small>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map((item, index) => `
+                <div class="cart-item" data-index="${index}">
+                    <img src="${item.img}" alt="${item.name}" class="cart-item-img" loading="lazy">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${formatCurrency(item.price)} cada</div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn" data-action="decrease" data-index="${index}"><i class="fa-solid fa-minus"></i></button>
+                            <span class="qty-value">${item.qty}</span>
+                            <button class="qty-btn" data-action="increase" data-index="${index}"><i class="fa-solid fa-plus"></i></button>
+                            <button class="cart-item-remove" data-index="${index}" title="Remover"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Event listeners dos botões de quantidade
+            cartItemsContainer.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.currentTarget.dataset.index);
+                    const action = e.currentTarget.dataset.action;
+                    if (action === 'increase') {
+                        cart[index].qty++;
+                    } else if (action === 'decrease') {
+                        cart[index].qty--;
+                        if (cart[index].qty <= 0) {
+                            cart.splice(index, 1);
+                        }
+                    }
+                    saveCart();
+                    updateCartUI();
+                });
+            });
+
+            // Event listeners dos botões de remover
+            cartItemsContainer.querySelectorAll('.cart-item-remove').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.currentTarget.dataset.index);
+                    cart.splice(index, 1);
+                    saveCart();
+                    updateCartUI();
+                });
+            });
+        }
+
+        // Salva carrinho no localStorage
+        function saveCart() {
+            localStorage.setItem('ironburger_cart', JSON.stringify(cart));
+        }
+
+        // Adiciona item ao carrinho
+        function addToCart(name, price, img) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({ name, price, img, qty: 1 });
+            }
+            saveCart();
+            updateCartUI();
+            
+            // Feedback visual no botão
+            const btn = document.querySelector(`.btn-add-cart[data-name="${name}"]`);
+            if (btn) {
+                btn.classList.add('added');
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Adicionado';
+                setTimeout(() => {
+                    btn.classList.remove('added');
+                    btn.innerHTML = '<i class="fa-solid fa-plus"></i> Adicionar';
+                }, 1500);
+            }
+        }
+
+        // Gera link do WhatsApp
+        function getWhatsAppLink() {
+            if (cart.length === 0) return '#';
+
+            let message = '🍔 *NOVO PEDIDO - IRON BURGER*\n';
+            message += '━━━━━━━━━━━━━━━━━━━━━━\n\n';
+            
+            message += '📋 *ITENS:*\n';
+            cart.forEach(item => {
+                message += `• ${item.qty}x ${item.name} - ${formatCurrency(item.price * item.qty)}\n`;
+            });
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const total = subtotal + DELIVERY_FEE;
+
+            message += '\n━━━━━━━━━━━━━━━━━━━━━━\n';
+            message += `💰 Subtotal: ${formatCurrency(subtotal)}\n`;
+            message += `🚗 Entrega: ${formatCurrency(DELIVERY_FEE)}\n`;
+            message += `*💵 TOTAL: ${formatCurrency(total)}*\n`;
+            message += '━━━━━━━━━━━━━━━━━━━━━━\n\n';
+
+            const name = fieldName.value.trim();
+            const phone = fieldPhone.value.trim();
+            const cep = fieldCep.value.trim();
+            const number = fieldNumber.value.trim();
+            const address = fieldAddress.value.trim();
+            const complement = fieldComplement.value.trim();
+
+            if (name && phone && cep && number && address) {
+                message += '📍 *ENDEREÇO DE ENTREGA:*\n';
+                message += `👤 ${name}\n`;
+                message += `📱 ${phone}\n`;
+                message += `🏠 ${address}, ${number}${complement ? ' - ' + complement : ''}\n`;
+                message += `📮 CEP: ${cep}\n\n`;
+            }
+
+            message += 'Aguardo confirmação! 🤙';
+
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        // Abre modal
+        function openCart() {
+            scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+            cartModal.classList.remove('hidden');
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${scrollPosition}px`;
+            document.body.style.width = '100%';
+            goToStep(1);
+        }
+
+        // Fecha modal
+        function closeModal() {
+            cartModal.classList.add('hidden');
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.width = '';
+            window.scrollTo(0, scrollPosition);
+        }
+
+        // ========== EVENT LISTENERS ==========
+
+        // Adicionar ao carrinho
+        document.querySelectorAll('.btn-add-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const name = e.currentTarget.dataset.name;
+                const price = parseFloat(e.currentTarget.dataset.price);
+                const img = e.currentTarget.dataset.img;
+                addToCart(name, price, img);
+            });
+        });
+
+        // Abrir/Fechar carrinho
+        btnOpenCart.addEventListener('click', openCart);
+        btnCloseCart.addEventListener('click', closeModal);
+        cartOverlay.addEventListener('click', closeModal);
+
+        // Botão voltar (header)
+        btnBackStep.addEventListener('click', () => {
+            if (currentStep > 1) goToStep(currentStep - 1);
+        });
+
+        // Navegação entre etapas
+        btnGoStep2.addEventListener('click', () => {
+            if (cart.length === 0) return;
+            goToStep(2);
+        });
+
+        btnGoStep1.addEventListener('click', () => goToStep(1));
+
+        btnGoStep3.addEventListener('click', () => {
+            if (validateForm()) {
+                goToStep(3);
+            }
+        });
+
+        btnGoStep2b.addEventListener('click', () => goToStep(2));
+
+        // Checkout WhatsApp
+        btnCheckoutWhatsApp.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (cart.length === 0 || !validateForm()) return;
+            window.open(getWhatsAppLink(), '_blank');
+        });
+
+        // Fecha com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !cartModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Formatação automática
+        fieldCep.addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 5) v = v.substring(0, 5) + '-' + v.substring(5, 8);
+            e.target.value = v;
+        });
+
+        fieldPhone.addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 0) {
+                if (v.length <= 2) v = '(' + v;
+                else if (v.length <= 7) v = '(' + v.substring(0, 2) + ') ' + v.substring(2);
+                else v = '(' + v.substring(0, 2) + ') ' + v.substring(2, 7) + '-' + v.substring(7, 11);
+            }
+            e.target.value = v;
+        });
+
+        // Inicializa
+        updateCartUI();
     </script>
 </body>
 </html>

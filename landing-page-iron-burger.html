@@ -6,6 +6,110 @@ Keyword principal: Hamburgueria artesanal perto de mim
 
 <!-- PÁGINA: LANDING PAGE -->
 
+<style>
+:root {
+    --bg-color: #121212;
+    --surface-color: #1A1A1A;
+    --surface-light: #2A2A2A;
+    --text-color: #F5F5F5;
+    --text-muted: #B0B0B0;
+    --accent-yellow: #FDB813;
+    --accent-yellow-hover: #E5A300;
+    --accent-red: #D72638;
+    --font-display: 'Bebas Neue', cursive;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-body); background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: 1px; text-transform: uppercase; }
+a { text-decoration: none; color: var(--accent-yellow); }
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+section { padding: 80px 0; }
+.btn-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background-color: var(--accent-yellow); color: #000; font-weight: 700; text-transform: uppercase; padding: 15px 30px; border-radius: 4px; border: none; cursor: pointer; transition: var(--transition); font-size: 1rem; }
+.btn-cta:hover { background-color: var(--accent-yellow-hover); }
+
+/* Filtros */
+.filtros-categorias { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 40px; list-style: none; }
+.filtros-categorias li { padding: 10px 20px; background: var(--surface-light); border-radius: 30px; cursor: pointer; transition: var(--transition); font-weight: 600; text-transform: uppercase; font-size: 0.9rem; }
+.filtros-categorias li:hover, .filtros-categorias li.active { background: var(--accent-yellow); color: #000; }
+
+/* Cardápio */
+.item-cardapio { background: var(--surface-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid #222; transition: var(--transition); }
+.item-cardapio:hover { border-color: var(--accent-yellow); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.item-cardapio .item-img { width: 100%; height: 200px; border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+.item-cardapio .item-img img { width: 100%; height: 100%; object-fit: cover; }
+.item-cardapio h3 { font-size: 1.5rem; margin-bottom: 8px; color: var(--accent-yellow); }
+.item-cardapio p { color: var(--text-muted); margin-bottom: 16px; }
+
+/* Item Footer no cardápio */
+.item-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid #222; }
+.item-price { font-family: var(--font-display); font-size: 1.3rem; color: var(--accent-yellow); }
+.btn-add-cart { background: var(--accent-yellow); color: #000; border: none; padding: 10px 20px; border-radius: 4px; font-weight: 700; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: var(--transition); font-size: 0.9rem; }
+.btn-add-cart:hover { background: var(--accent-yellow-hover); }
+.btn-add-cart.added { background: #28a745; }
+
+/* Combos */
+.item-combo { background: var(--surface-color); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 2px solid var(--accent-yellow); position: relative; }
+.item-combo h3 { font-size: 1.5rem; margin-bottom: 8px; color: var(--accent-yellow); }
+.item-combo p { color: var(--text-muted); margin-bottom: 16px; }
+.item-combo .item-img { width: 100%; height: 180px; border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+.item-combo .item-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* CARRINHO FLUTUANTE */
+.cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface-color); border-top: 2px solid var(--accent-yellow); z-index: 1000; box-shadow: 0 -4px 20px rgba(0,0,0,0.3); transition: transform 0.3s ease, opacity 0.3s ease; }
+.cart-bar.hidden { transform: translateY(100%); opacity: 0; pointer-events: none; }
+.cart-bar-content { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; max-width: 1200px; margin: 0 auto; gap: 20px; }
+.cart-bar-left { display: flex; align-items: center; gap: 8px; color: var(--text-color); font-weight: 600; font-size: 1rem; }
+.cart-bar-left i { color: var(--accent-yellow); font-size: 1.3rem; }
+#cart-count { background: var(--accent-yellow); color: #000; padding: 2px 8px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; }
+.cart-bar-center { flex: 1; text-align: center; }
+#cart-total { font-family: var(--font-display); font-size: 1.5rem; color: var(--accent-yellow); letter-spacing: 1px; }
+.btn-cart-action { background: var(--accent-yellow); color: #000; border: none; padding: 12px 24px; border-radius: 4px; font-weight: 700; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: var(--transition); white-space: nowrap; }
+.btn-cart-action:hover { background: var(--accent-yellow-hover); }
+
+/* Modal do Carrinho */
+.cart-modal { position: fixed; bottom: 0; left: 0; right: 0; top: 0; z-index: 2000; display: flex; align-items: flex-end; }
+.cart-modal.hidden { display: none; }
+.cart-modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
+.cart-modal-content { position: relative; background: var(--surface-color); border-radius: 16px 16px 0 0; width: 100%; max-height: 85vh; display: flex; flex-direction: column; animation: slideUp 0.3s ease; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.cart-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #222; }
+.cart-modal-header h3 { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; color: var(--accent-yellow); }
+.btn-close-modal { background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; padding: 8px; transition: var(--transition); }
+.btn-close-modal:hover { color: var(--accent-red); }
+.cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+.cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #222; }
+.cart-item:last-child { border-bottom: none; }
+.cart-item-img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-price { color: var(--accent-yellow); font-weight: 700; font-size: 0.9rem; }
+.cart-item-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.qty-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #333; background: var(--surface-light); color: var(--text-color); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+.qty-btn:hover { border-color: var(--accent-yellow); color: var(--accent-yellow); }
+.qty-value { min-width: 24px; text-align: center; font-weight: 600; }
+.cart-item-remove { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; font-size: 0.85rem; transition: var(--transition); }
+.cart-item-remove:hover { color: var(--accent-red); }
+.cart-empty { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+.cart-empty i { font-size: 3rem; margin-bottom: 16px; opacity: 0.5; }
+.cart-modal-footer { padding: 20px; border-top: 1px solid #222; background: var(--surface-light); border-radius: 0 0 16px 16px; }
+.cart-summary { margin-bottom: 16px; }
+.summary-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 1rem; }
+.summary-row.total { font-family: var(--font-display); font-size: 1.3rem; color: var(--accent-yellow); border-top: 1px solid #222; margin-top: 8px; padding-top: 16px; }
+.btn-checkout { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: var(--accent-yellow); color: #000; border: none; padding: 16px; border-radius: 8px; font-weight: 700; text-transform: uppercase; font-size: 1.1rem; cursor: pointer; transition: var(--transition); }
+.btn-checkout:hover { background: var(--accent-yellow-hover); }
+.btn-checkout i { font-size: 1.2rem; }
+
+@media (max-width: 768px) {
+    .cart-bar-content { flex-wrap: wrap; gap: 10px; }
+    .cart-bar-center { order: 3; width: 100%; text-align: center; }
+    .btn-cart-action { width: 100%; justify-content: center; }
+    .cart-modal-content { max-height: 90vh; }
+}
+</style>
+
 <!-- SEÇÃO: TOPO / HEADER -->
 <header id="topo">
     <div class="horario-funcionamento">
@@ -23,7 +127,7 @@ Keyword principal: Hamburgueria artesanal perto de mim
     </div>
     <h1>Hamburgueria artesanal perto de mim com sabor de verdade e fogo real</h1>
     <p>Sabor de verdade, grelhado no fogo. Sem frescura, com muita suculência. Experimente a verdadeira cultura do hambúrguer de rua americano, preparado com cortes nobres 100% bovinos e técnicas de alta gastronomia.</p>
-    <a href="https://wa.me/5584966660000" class="btn-cta">Fazer Pedido no WhatsApp Agora</a>
+    <a href="https://wa.me/5584994541063" class="btn-cta">Fazer Pedido no WhatsApp Agora</a>
 </section>
 
 <!-- SEÇÃO: NOSSA HISTÓRIA E QUALIDADE -->
@@ -62,148 +166,175 @@ Keyword principal: Hamburgueria artesanal perto de mim
         <div class="item-img"><img src="specs/imagens/Classic_artisanal_burger_served_202608292021.jpeg" alt="Classic Burger Original" loading="lazy"></div>
         <h3>Classic Burger Original</h3>
         <p>A perfeição na simplicidade. Pão brioche macio, nosso blend artesanal de 160g suculento e grelhado no fogo, generosa fatia de queijo prato derretido e a nossa maionese secreta da casa. Um clássico que nunca decepciona.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Classic ao Pedido</a>
+        <div class="item-footer">
+            <span class="item-price">R$ 32,90</span>
+            <button class="btn-add-cart" data-name="Classic Burger Original" data-price="32.90" data-img="specs/imagens/Classic_artisanal_burger_served_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+        </div>
     </div>
     
     <div class="item-cardapio" data-category="artesanal">
         <div class="item-img"><img src="specs/imagens/Burger_with_cheddar_and_bacon_202608292021.jpeg" alt="Bacon Cheddar Burger" loading="lazy"></div>
         <h3>Bacon Cheddar Burger</h3>
         <p>Pão brioche tostado na manteiga, blend bovino 180g, duplo cheddar derretido, bacon artesanal crocante, cebola roxa grelhada e maionese da casa. O equilíbrio perfeito entre salgado e defumado.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Bacon Cheddar ao Pedido</a>
+        <div class="item-footer">
+            <span class="item-price">R$ 38,90</span>
+            <button class="btn-add-cart" data-name="Bacon Cheddar Burger" data-price="38.90" data-img="specs/imagens/Burger_with_cheddar_and_bacon_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+        </div>
     </div>
 
     <div class="item-cardapio" data-category="artesanal">
         <div class="item-img"><img src="specs/imagens/Burger_with_cheddar_and_bacon_202608292021 (1).jpeg" alt="Cheddar Bacon Onion" loading="lazy"></div>
         <h3>Cheddar Bacon Onion</h3>
         <p>Pão australiano, blend 180g, triplo cheddar, bacon em cubos, anéis de cebola empanados crocantes por cima e molho barbecue artesanal. Crocância e sabor em cada mordida.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Cheddar Bacon Onion ao Pedido</a>
+        <div class="item-footer">
+            <span class="item-price">R$ 42,90</span>
+            <button class="btn-add-cart" data-name="Cheddar Bacon Onion" data-price="42.90" data-img="specs/imagens/Burger_with_cheddar_and_bacon_202608292021 (1).jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+        </div>
     </div>
 
     <div class="item-cardapio" data-category="artesanal">
         <div class="item-img"><img src="specs/imagens/Gourmet_mushroom_burger_with_ing…_202608292022.jpeg" alt="Mushroom Swiss Burger" loading="lazy"></div>
         <h3>Mushroom Swiss Burger</h3>
         <p>Pão brioche, blend 180g, queijo suíço derretido, cogumelos paris salteados na manteiga e alho, rúcula fresca e maionese de trufa. Sofisticação no seu hambúrguer.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Mushroom Swiss ao Pedido</a>
+        <div class="item-footer">
+            <span class="item-price">R$ 44,90</span>
+            <button class="btn-add-cart" data-name="Mushroom Swiss Burger" data-price="44.90" data-img="specs/imagens/Gourmet_mushroom_burger_with_ing…_202608292022.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+        </div>
     </div>
 
     <div class="item-cardapio" data-category="artesanal">
         <div class="item-img"><img src="specs/imagens/Bacon_cheeseburger_with_jalapeño…_202608292021.jpeg" alt="Pepper Jack Jalapeño" loading="lazy"></div>
         <h3>Pepper Jack Jalapeño</h3>
         <p>Pão brioche com gergelim, blend 180g, queijo pepper jack, jalapeños frescos grelhados, bacon crocante e maionese chipotle. Para quem gosta de um calor na medida certa.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Pepper Jack ao Pedido</a>
+        <div class="item-footer">
+            <span class="item-price">R$ 39,90</span>
+            <button class="btn-add-cart" data-name="Pepper Jack Jalapeño" data-price="39.90" data-img="specs/imagens/Bacon_cheeseburger_with_jalapeño…_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+        </div>
     </div>
     
     <div class="item-cardapio" data-category="smash">
         <div class="item-img"><img src="specs/imagens/Smash_burger_with_cheese_bacon_202608292021.jpeg" alt="Smash Duplo Bacon Defumado" loading="lazy"></div>
         <h3>Smash Duplo Bacon Defumado</h3>
         <p>Para os amantes de intensidade. Pão australiano selado na manteiga, dois discos finos de smash bovino crocantes nas bordas, duplo queijo cheddar derretido, tiras de bacon crocante artesanal e nosso molho barbecue especial.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Smash Duplo ao Pedido</a>
+        <div class="item-footer">
+            <span class="item-price">R$ 36,90</span>
+            <button class="btn-add-cart" data-name="Smash Duplo Bacon Defumado" data-price="36.90" data-img="specs/imagens/Smash_burger_with_cheese_bacon_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+        </div>
     </div>
 
     <div class="item-cardapio" data-category="smash">
         <div class="item-img"><img src="specs/imagens/Smash_burger_with_melted_cheese_202608292021.jpeg" alt="Smash Simples Clássico" loading="lazy"></div>
         <h3>Smash Simples Clássico</h3>
         <p>A essência do smash. Pão de batata macio, disco fino de 100g com bordas ultra crocantes, queijo americano derretido, cebola caramelizada e molho especial da casa. Simples e perfeito.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Smash Simples ao Pedido</a>
+        <div class="item-footer">
+            <span class="item-price">R$ 24,90</span>
+            <button class="btn-add-cart" data-name="Smash Simples Clássico" data-price="24.90" data-img="specs/imagens/Smash_burger_with_melted_cheese_202608292021.jpeg"><i class="fa-solid fa-plus"></i> Adicionar</button>
+        </div>
     </div>
 
     <div class="item-cardapio" data-category="smash">
         <div class="item-img"><img src="specs/imagens/Smash_burger_with_cheese_and_202608292021.jpeg" alt="Smash Triplo Queijo" loading="lazy"></div>
         <h3>Smash Triplo Queijo</h3>
         <p>Três discos finos de smash, triplo queijo cheddar, cebola roxa em conserva, picles artesanais e molho smash secreto. Explosão de queijo e crocância.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Smash Triplo ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Smash Triplo ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="smash">
         <div class="item-img"><img src="specs/imagens/Smash_burger_with_egg_and_202608292021.jpeg" alt="Smash Bacon Egg" loading="lazy"></div>
         <h3>Smash Bacon Egg</h3>
         <p>Dois discos smash, duplo cheddar, bacon artesanal, ovo frito com gema mole e maionese da casa. O café da manhã encontra o jantar no melhor estilo.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Smash Bacon Egg ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Smash Bacon Egg ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="veggie">
         <div class="item-img"><img src="specs/imagens/Vegetarian_burger_with_melted_ch…_202608292021.jpeg" alt="Iron Veggie Burger" loading="lazy"></div>
         <h3>Iron Veggie Burger</h3>
         <p>Sem carne, mas com muito sabor. Pão brioche, hambúrguer de grão de bico e especiarias, queijo prato, cebola caramelizada e maionese verde. Uma opção vegetariana que surpreende até os carnívoros.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Veggie ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Veggie ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="veggie">
         <div class="item-img"><img src="specs/imagens/Vegan_burger_with_plant_patty_202608292022.jpeg" alt="Veggie Smash Grão-de-Bico" loading="lazy"></div>
         <h3>Veggie Smash Grão-de-Bico</h3>
         <p>Pão australiano, smash vegetal de grão-de-bico e beterraba, queijo vegano cheddar, alface americana, tomate, cebola roxa e maionese vegana de ervas. 100% vegetal, 100% sabor.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Veggie Smash ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Veggie Smash ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="veggie">
         <div class="item-img"><img src="specs/imagens/Gourmet_mushroom_burger_with_ing…_202608292022.jpeg" alt="Portobello Burger" loading="lazy"></div>
         <h3>Portobello Burger</h3>
         <p>Pão brioche, cogumelo portobello grelhado na brasa, queijo brie derretido, rúcula, tomate confit e maionese de alho negro. Opção vegetariana gourmet.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Portobello ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Portobello ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="porcoes">
         <div class="item-img"><img src="specs/imagens/Batatas_fritas_com_molho_verde_202608292022.jpeg" alt="Batatas Rústicas Iron Temperadas" loading="lazy"></div>
         <h3>Batatas Rústicas Iron Temperadas</h3>
         <p>Porção generosa e super crocante de batatas rústicas com casca, temperadas com páprica doce e especiarias da casa. Acompanha uma porção extra da nossa incrível maionese verde.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Batatas ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Batatas ao Pedido</a>
     </div>
     
     <div class="item-cardapio" data-category="porcoes">
         <div class="item-img"><img src="specs/imagens/Onion_rings_with_barbecue_sauce_202608292022.jpeg" alt="Onion Rings Crocantes" loading="lazy"></div>
         <h3>Onion Rings Crocantes</h3>
         <p>Anéis de cebola empanados e fritos na hora, com uma crocância que você pode ouvir. Perfeitos para mergulhar no nosso molho barbecue defumado.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Onion Rings ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Onion Rings ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="porcoes">
         <div class="item-img"><img src="specs/imagens/Roasted_sweet_potato_slices_202608292022.jpeg" alt="Batata Doce Rústica" loading="lazy"></div>
         <h3>Batata Doce Rústica</h3>
         <p>Fatias grossas de batata doce assadas com casca, temperadas com alecrim, sal grosso e pimenta caiena. Acompanha maionese de mel e mostarda. Doce, salgado e picante.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Batata Doce ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Batata Doce ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="porcoes">
         <div class="item-img"><img src="specs/imagens/Fried_cassava_with_melted_cheese_202608292022.jpeg" alt="Mandioca Frita com Queijo" loading="lazy"></div>
         <h3>Mandioca Frita com Queijo</h3>
         <p>Mandioca cozida e frita até dourar, coberta com queijo coalho derretido e finalizada com manteiga de garrafa e cebolinha. A porção nordestina que todo mundo ama.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Mandioca ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Mandioca ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="porcoes">
+        <div class="item-img"><img src="specs/imagens/Fried_chicken_nuggets_with_sauces_202608292022.jpeg" alt="Nuggets Artesanais de Frango" loading="lazy"></div>
         <h3>Nuggets Artesanais de Frango</h3>
         <p>Peito de frango marinado 12h, empanado na farinha panko com ervas e frito na hora. Acompanha molho honey mustard caseiro e barbecue defumado. Crocantes por fora, suculentos por dentro.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Nuggets ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Nuggets ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="bebidas">
+        <div class="item-img"><img src="specs/imagens/Soda_cans_on_ice_202608292022.jpeg" alt="Refrigerantes Lata" loading="lazy"></div>
         <h3>Refrigerantes Lata (350ml)</h3>
         <p>Coca-Cola Original, Coca-Cola Zero, Guaraná Antarctica, Sprite, Fanta Laranja ou Fanta Uva. Sempre geladíssimos.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Refrigerante ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Refrigerante ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="bebidas">
+        <div class="item-img"><img src="specs/imagens/Soda_cans_on_ice_202608292022.jpeg" alt="Suco Natural" loading="lazy"></div>
         <h3>Suco Natural (300ml)</h3>
         <p>Laranja, Limão, Maracujá, Manga ou Abacaxi com hortelã. Feitos na hora, sem adição de açúcar.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Suco ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Suco ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="bebidas">
+        <div class="item-img"><img src="specs/imagens/Soda_cans_on_ice_202608292022.jpeg" alt="Milkshake Artesanal" loading="lazy"></div>
         <h3>Milkshake Artesanal (400ml)</h3>
         <p>Sabores: Chocolate Belga, Doce de Leite, Morango com pedaços, Paçoca ou Nutella. Feito com sorvete artesanal e leite integral. Cobertura de chantilly e calda.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Milkshake ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Milkshake ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="bebidas">
+        <div class="item-img"><img src="specs/imagens/Soda_cans_on_ice_202608292022.jpeg" alt="Água Mineral com Gás" loading="lazy"></div>
         <h3>Água Mineral c/ Gás (500ml)</h3>
         <p>Água mineral natural com gás. Perfeita para limpar o paladar entre uma mordida e outra.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Água c/ Gás ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Água c/ Gás ao Pedido</a>
     </div>
 
     <div class="item-cardapio" data-category="bebidas">
+        <div class="item-img"><img src="specs/imagens/Soda_cans_on_ice_202608292022.jpeg" alt="Cerveja Artesanal Long Neck" loading="lazy"></div>
         <h3>Cerveja Artesanal Long Neck</h3>
         <p>IPA, Witbier, American Lager ou Red Ale. Cervejas artesanais locais geladas na temperatura ideal. Consulte disponibilidade.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Adicionar Cerveja ao Pedido</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Adicionar Cerveja ao Pedido</a>
     </div>
 </section>
 
@@ -213,33 +344,38 @@ Keyword principal: Hamburgueria artesanal perto de mim
     <p>Quer a experiência completa com um preço imbatível? Escolha um dos nossos combos exclusivos e leve o melhor hambúrguer de Natal para casa.</p>
     
     <div class="item-combo">
+        <div class="item-img"><img src="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg" alt="Combo Casal Iron" loading="lazy"></div>
         <h3>Combo Casal Iron</h3>
         <p>Perfeito para dividir (ou não!). 2 Burgers Clássicos + 1 Porção de Batata Rústica Grande para compartilhar + 2 Refrigerantes lata geladíssimos.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Garantir Combo Casal</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Garantir Combo Casal</a>
     </div>
     
     <div class="item-combo">
+        <div class="item-img"><img src="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg" alt="Combo Smash Lovers" loading="lazy"></div>
         <h3>Combo Smash Lovers</h3>
         <p>A explosão do smash. 2 Smash Duplo Bacon + 1 Porção de Onion Rings + 2 Bebidas à escolha.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Garantir Combo Smash Lovers</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Garantir Combo Smash Lovers</a>
     </div>
 
     <div class="item-combo">
+        <div class="item-img"><img src="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg" alt="Combo Família Iron" loading="lazy"></div>
         <h3>Combo Família Iron</h3>
         <p>O festa completa! 4 Burgers (2 Clássicos + 2 Bacon Cheddar) + 2 Porções de Batata Rústica + 1 Porção de Onion Rings + 4 Refrigerantes lata. Ideal para 4 pessoas.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Garantir Combo Família</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Garantir Combo Família</a>
     </div>
 
     <div class="item-combo">
+        <div class="item-img"><img src="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg" alt="Combo Veggie Power" loading="lazy"></div>
         <h3>Combo Veggie Power</h3>
         <p>Opção 100% vegetariana para dois. 2 Veggie Smash Grão-de-Bico + 1 Porção de Batata Doce Rústica + 2 Sucos Naturais (300ml cada). Sabor sem carne, com muito prazer.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Garantir Combo Veggie</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Garantir Combo Veggie</a>
     </div>
 
     <div class="item-combo">
+        <div class="item-img"><img src="specs/imagens/Craft_burger_combo_with_fries_202608292023.jpeg" alt="Combo Noite dos Amigos" loading="lazy"></div>
         <h3>Combo Noite dos Amigos</h3>
         <p>Para a galera toda! 3 Smash (Simples + Duplo Bacon + Triplo Queijo) + 1 Mandioca c/ Queijo + 1 Nuggets Artesanais + 3 Cervejas Artesanais ou Refrigerantes. A melhor pedida pro happy hour.</p>
-        <a href="https://wa.me/5584966660000" class="btn-cta">Garantir Combo Amigos</a>
+        <a href="https://wa.me/5584994541063" class="btn-cta">Garantir Combo Amigos</a>
     </div>
 </section>
 
@@ -290,7 +426,7 @@ Keyword principal: Hamburgueria artesanal perto de mim
     
     <ul>
         <li>📞 Telefone Fixo (Salão): (84) 3444-0000</li>
-        <li>📱 WhatsApp Exclusivo para Delivery: <a href="https://wa.me/5584966660000">(84) 96666-0000</a></li>
+        <li>📱 WhatsApp Exclusivo para Delivery: <a href="https://wa.me/5584994541063">(84) 99454-1063</a></li>
         <li>✉️ E-mail Comercial: contato@ironburger.com.br</li>
     </ul>
 
