@@ -213,12 +213,45 @@
 
         /* HERO BANNER */
         #hero {
-            padding-top: 150px;
-            min-height: 100vh;
+            position: relative;
+            height: 450vh; /* pista de rolagem que controla o video */
+            padding: 0; /* remove o padding global de section */
+            text-align: center;
+            background: #121212;
+        }
+
+        .hero-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            height: 100svh;
+            overflow: hidden;
             display: flex;
             align-items: center;
-            background: linear-gradient(rgba(18,18,18,0.8), rgba(18,18,18,0.9)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
-            text-align: center;
+            padding-top: 90px;
+        }
+
+        #hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(rgba(18,18,18,0.55), rgba(18,18,18,0.75));
+        }
+
+        .hero-sticky .container {
+            position: relative;
+            z-index: 2;
+            transition: opacity 0.3s linear;
         }
 
         #hero h1 {
@@ -1226,6 +1259,9 @@
 
     <!-- HERO BANNER -->
     <section id="hero">
+      <div class="hero-sticky">
+        <video id="hero-video" src="videos/hero-scrub.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+        <div class="hero-overlay"></div>
         <div class="container">
             <div class="banner-destaque">
                 <p><i class="fa-solid fa-fire"></i> <strong>BURGER DO MÊS:</strong> Double Cheddar Bacon Supremo com 20% OFF!</p>
@@ -1234,6 +1270,7 @@
             <p class="subtitle">Sabor de verdade, grelhado no fogo. Sem frescura, com muita suculência. Experimente a verdadeira cultura do hambúrguer de rua americano.</p>
             <a href="https://wa.me/5584994541063?text=Olá,%20gostaria%20de%20fazer%20um%20pedido%20(Pelo%20Site)" class="btn-cta"><i class="fa-brands fa-whatsapp"></i> Fazer Pedido no WhatsApp Agora</a>
         </div>
+      </div>
     </section>
 
     <!-- NOSSA HISTÓRIA E QUALIDADE -->
@@ -2312,6 +2349,39 @@
 
         // Inicializa
         updateCartUI();
+    </script>
+    <script>
+        // Hero: video controlado pelo scroll (desce = avanca, sobe = volta)
+        (function () {
+            var hero = document.getElementById('hero');
+            var video = document.getElementById('hero-video');
+            if (!hero || !video) return;
+            var target = 0, current = 0, ready = false;
+
+            function onMeta() { ready = true; video.pause(); update(); }
+            if (video.readyState >= 1) onMeta(); else video.addEventListener('loadedmetadata', onMeta);
+
+            function progress() {
+                var max = hero.offsetHeight - window.innerHeight;
+                var p = max > 0 ? (window.scrollY - hero.offsetTop) / max : 0;
+                return Math.min(1, Math.max(0, p));
+            }
+            function update() { target = progress() * (video.duration || 0); }
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+
+            function loop() {
+                if (ready && video.duration) {
+                    current += (target - current) * 0.12; // suaviza
+                    if (Math.abs(target - current) < 0.005) current = target;
+                    if (Math.abs(video.currentTime - current) > 0.01) {
+                        video.currentTime = Math.min(current, video.duration - 0.05);
+                    }
+                }
+                requestAnimationFrame(loop);
+            }
+            requestAnimationFrame(loop);
+        })();
     </script>
 </body>
 </html>
