@@ -227,8 +227,11 @@
             height: 100svh;
             overflow: hidden;
             display: flex;
-            align-items: center;
-            padding-top: 90px;
+            align-items: flex-start;
+            padding-top: 90px; /* fallback */
+            padding-top: calc(var(--header-h, 90px) + 16px);
+            padding-bottom: 24px;
+            box-sizing: border-box;
         }
 
         #hero-video {
@@ -249,6 +252,8 @@
         }
 
         .hero-sticky .container {
+            margin-top: auto;
+            margin-bottom: auto; /* centraliza sem estourar para cima do menu */
             position: relative;
             z-index: 2;
             transition: opacity 0.3s linear;
@@ -2349,6 +2354,20 @@
 
         // Inicializa
         updateCartUI();
+    </script>
+    <script>
+        // Mede o cabecalho fixo (faixa de horario + menu) para a hero nao ficar cortada por ele
+        (function () {
+            var header = document.querySelector('header');
+            if (!header) return;
+            function setH() {
+                document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+            }
+            setH();
+            window.addEventListener('resize', setH);
+            window.addEventListener('load', setH);
+            if (window.ResizeObserver) new ResizeObserver(setH).observe(header);
+        })();
     </script>
     <script>
         // Hero: video controlado pelo scroll (desce = avanca, sobe = volta)
