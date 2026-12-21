@@ -1260,7 +1260,7 @@
     <!-- HERO BANNER -->
     <section id="hero">
       <div class="hero-sticky">
-        <video id="hero-video" src="videos/hero-scrub.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+        <video id="hero-video" src="videos/hero-scrub.mp4" muted playsinline webkit-playsinline preload="auto" aria-hidden="true"></video>
         <div class="hero-overlay"></div>
         <div class="container">
             <div class="banner-destaque">
@@ -2360,6 +2360,26 @@
 
             function onMeta() { ready = true; video.pause(); update(); }
             if (video.readyState >= 1) onMeta(); else video.addEventListener('loadedmetadata', onMeta);
+
+            // iOS Safari ignora preload e nao pinta quadros ate o video receber um play().
+            // "Ativa" o video (mudo + playsinline) e pausa em seguida; repete no 1o toque/scroll
+            // caso o navegador bloqueie (ex.: Modo de Pouca Energia).
+            video.muted = true;
+            video.setAttribute('muted', '');
+            video.setAttribute('playsinline', '');
+            function prime() {
+                var p = video.play();
+                var stop = function () { video.pause(); };
+                if (p && p.then) p.then(stop).catch(function () {}); else stop();
+            }
+            prime();
+            video.addEventListener('loadeddata', prime, { once: true });
+            ['touchstart', 'touchmove', 'scroll'].forEach(function (ev) {
+                window.addEventListener(ev, function once() {
+                    prime();
+                    window.removeEventListener(ev, once);
+                }, { passive: true });
+            });
 
             function progress() {
                 var max = hero.offsetHeight - window.innerHeight;
